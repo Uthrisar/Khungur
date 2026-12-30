@@ -3,15 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Uthrisar — a sassy, unique, and attractive single-word showcase.">
   <title>Uthrisar · sassy</title>
+
+  <!-- ============================================================
+       STYLES — ULTRA SASSY, UNIQUE, ATTRACTIVE, BEAUTIFUL
+       ============================================================ -->
   <style>
     /* ============================================================
-       RESET & GLOBAL STYLES — ultra-sassy foundation
+       1. RESET & GLOBAL STYLES — ultra-sassy foundation
        ============================================================ */
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+    }
+
+    *::selection {
+      background: #ff66b2;
+      color: #1a0a14;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body {
@@ -24,10 +40,11 @@
       overflow: hidden;
       position: relative;
       cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="27" viewBox="0 0 24 27"><circle cx="12" cy="12" r="10" fill="%23ff99cc" opacity="0.6" /><circle cx="12" cy="12" r="6" fill="%23ff66aa" /></svg>') 12 12, auto;
+      -webkit-tap-highlight-color: transparent;
     }
 
     /* ============================================================
-       FLOATING BACKGROUND PARTICLES — sassy sparkle dust
+       2. FLOATING BACKGROUND PARTICLES — sassy sparkle dust
        ============================================================ */
     .particle {
       position: absolute;
@@ -40,13 +57,21 @@
     }
 
     @keyframes floatParticle {
-      0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
-      50% { opacity: 0.9; }
-      100% { transform: translate(20px, -25px) scale(1.3); opacity: 0.5; }
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.3;
+      }
+      50% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(20px, -25px) scale(1.3);
+        opacity: 0.5;
+      }
     }
 
     /* ============================================================
-       DECORATIVE RINGS / LINES — sassy geometry
+       3. DECORATIVE RINGS / LINES — sassy geometry
        ============================================================ */
     .deco-ring {
       position: absolute;
@@ -79,12 +104,16 @@
     }
 
     @keyframes spinSlow {
-      0% { transform: translate(-50%, -50%) rotate(0deg); }
-      100% { transform: translate(-50%, -50%) rotate(360deg); }
+      0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+      100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
     }
 
     /* ============================================================
-       ORBITING DOTS — sassy little satellites
+       4. ORBITING DOTS — sassy little satellites
        ============================================================ */
     .orbit-dot {
       position: absolute;
@@ -100,17 +129,35 @@
       animation: orbitMove 12s infinite linear;
     }
 
-    .orbit-dot:nth-child(1) { animation-duration: 14s; background: #f0a6ff; box-shadow: 0 0 25px #d58aff; }
-    .orbit-dot:nth-child(2) { animation-duration: 18s; background: #b3e0ff; box-shadow: 0 0 25px #66b2ff; }
-    .orbit-dot:nth-child(3) { animation-duration: 22s; background: #ffd966; box-shadow: 0 0 25px #ffb300; }
+    .orbit-dot:nth-child(1) {
+      animation-duration: 14s;
+      background: #f0a6ff;
+      box-shadow: 0 0 25px #d58aff;
+    }
+
+    .orbit-dot:nth-child(2) {
+      animation-duration: 18s;
+      background: #b3e0ff;
+      box-shadow: 0 0 25px #66b2ff;
+    }
+
+    .orbit-dot:nth-child(3) {
+      animation-duration: 22s;
+      background: #ffd966;
+      box-shadow: 0 0 25px #ffb300;
+    }
 
     @keyframes orbitMove {
-      0% { transform: rotate(0deg) translateX(28vmin) rotate(0deg); }
-      100% { transform: rotate(360deg) translateX(28vmin) rotate(-360deg); }
+      0% {
+        transform: rotate(0deg) translateX(28vmin) rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg) translateX(28vmin) rotate(-360deg);
+      }
     }
 
     /* ============================================================
-       MAIN WORD — Uthrisar with sassy glow & attitude
+       5. MAIN WORD — Uthrisar with sassy glow & attitude
        ============================================================ */
     .word-container {
       position: relative;
@@ -129,7 +176,7 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: #fff0f9;
-      text-shadow: 
+      text-shadow:
         0 0 10px #ff99cc,
         0 0 20px #ff66b2,
         0 0 40px #ff1493,
@@ -137,7 +184,7 @@
         0 0 120px #a1004f,
         0 0 200px #5e0030;
       transform: rotate(-2deg) scale(1.02);
-      animation: sassyPulse 3s infinite alternate ease-in-out, 
+      animation: sassyPulse 3s infinite alternate ease-in-out,
                  sassyWiggle 6s infinite ease-in-out;
       transition: all 0.3s;
       font-family: 'Poppins', 'Segoe UI', 'Arial Black', sans-serif;
@@ -149,19 +196,43 @@
     }
 
     @keyframes sassyPulse {
-      0% { text-shadow: 0 0 10px #ff99cc, 0 0 20px #ff66b2, 0 0 40px #ff1493, 0 0 80px #d6006e, 0 0 120px #a1004f, 0 0 200px #5e0030; }
-      100% { text-shadow: 0 0 18px #ffb3d9, 0 0 35px #ff88c2, 0 0 70px #ff2e9c, 0 0 120px #ff0080, 0 0 180px #b8005c, 0 0 280px #7a003a; }
+      0% {
+        text-shadow:
+          0 0 10px #ff99cc,
+          0 0 20px #ff66b2,
+          0 0 40px #ff1493,
+          0 0 80px #d6006e,
+          0 0 120px #a1004f,
+          0 0 200px #5e0030;
+      }
+      100% {
+        text-shadow:
+          0 0 18px #ffb3d9,
+          0 0 35px #ff88c2,
+          0 0 70px #ff2e9c,
+          0 0 120px #ff0080,
+          0 0 180px #b8005c,
+          0 0 280px #7a003a;
+      }
     }
 
     @keyframes sassyWiggle {
-      0%, 100% { transform: rotate(-2deg) scale(1.02); }
-      25% { transform: rotate(2deg) scale(1.03); }
-      50% { transform: rotate(-1deg) scale(1.01); }
-      75% { transform: rotate(3deg) scale(1.04); }
+      0%, 100% {
+        transform: rotate(-2deg) scale(1.02);
+      }
+      25% {
+        transform: rotate(2deg) scale(1.03);
+      }
+      50% {
+        transform: rotate(-1deg) scale(1.01);
+      }
+      75% {
+        transform: rotate(3deg) scale(1.04);
+      }
     }
 
     /* ============================================================
-       GLITCH / DOUBLE EXPOSURE EFFECT — sassy digital edge
+       6. GLITCH / DOUBLE EXPOSURE EFFECT — sassy digital edge
        ============================================================ */
     .sassy-word::before,
     .sassy-word::after {
@@ -196,23 +267,53 @@
     }
 
     @keyframes glitchBefore {
-      0%, 100% { clip-path: inset(0 0 0 0); transform: translate(-3px, -3px); }
-      20% { clip-path: inset(20% 0 30% 0); transform: translate(-7px, -5px); }
-      40% { clip-path: inset(50% 0 20% 0); transform: translate(-3px, -3px); }
-      60% { clip-path: inset(10% 0 60% 0); transform: translate(-8px, -2px); }
-      80% { clip-path: inset(70% 0 5% 0); transform: translate(-4px, -8px); }
+      0%, 100% {
+        clip-path: inset(0 0 0 0);
+        transform: translate(-3px, -3px);
+      }
+      20% {
+        clip-path: inset(20% 0 30% 0);
+        transform: translate(-7px, -5px);
+      }
+      40% {
+        clip-path: inset(50% 0 20% 0);
+        transform: translate(-3px, -3px);
+      }
+      60% {
+        clip-path: inset(10% 0 60% 0);
+        transform: translate(-8px, -2px);
+      }
+      80% {
+        clip-path: inset(70% 0 5% 0);
+        transform: translate(-4px, -8px);
+      }
     }
 
     @keyframes glitchAfter {
-      0%, 100% { clip-path: inset(0 0 0 0); transform: translate(3px, 3px); }
-      20% { clip-path: inset(60% 0 10% 0); transform: translate(8px, 5px); }
-      40% { clip-path: inset(10% 0 70% 0); transform: translate(3px, 3px); }
-      60% { clip-path: inset(30% 0 50% 0); transform: translate(6px, 2px); }
-      80% { clip-path: inset(80% 0 0 0); transform: translate(4px, 7px); }
+      0%, 100% {
+        clip-path: inset(0 0 0 0);
+        transform: translate(3px, 3px);
+      }
+      20% {
+        clip-path: inset(60% 0 10% 0);
+        transform: translate(8px, 5px);
+      }
+      40% {
+        clip-path: inset(10% 0 70% 0);
+        transform: translate(3px, 3px);
+      }
+      60% {
+        clip-path: inset(30% 0 50% 0);
+        transform: translate(6px, 2px);
+      }
+      80% {
+        clip-path: inset(80% 0 0 0);
+        transform: translate(4px, 7px);
+      }
     }
 
     /* ============================================================
-       ADDITIONAL SASSY DETAILS — corner sparkles, crown, etc.
+       7. ADDITIONAL SASSY DETAILS — sparkles, crown, ornaments
        ============================================================ */
     .sparkle {
       position: absolute;
@@ -224,14 +325,20 @@
       animation: twinkle 2s infinite alternate;
       box-shadow: 0 0 20px #ffcc00;
       z-index: 5;
+      pointer-events: none;
     }
 
     @keyframes twinkle {
-      0% { opacity: 0.2; transform: scale(0.7); }
-      100% { opacity: 1; transform: scale(1.3); }
+      0% {
+        opacity: 0.2;
+        transform: scale(0.7);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.3);
+      }
     }
 
-    /* Crown / tiara line above the word — sassy royalty */
     .crown-line {
       position: absolute;
       top: 22%;
@@ -245,15 +352,22 @@
       z-index: 15;
       opacity: 0.9;
       animation: crownPulse 4s infinite alternate;
+      pointer-events: none;
     }
 
     @keyframes crownPulse {
-      0% { opacity: 0.4; width: 30vmin; }
-      100% { opacity: 1; width: 48vmin; }
+      0% {
+        opacity: 0.4;
+        width: 30vmin;
+      }
+      100% {
+        opacity: 1;
+        width: 48vmin;
+      }
     }
 
     /* ============================================================
-       ADDITIONAL RANDOM SHAPES — sassy chaos
+       8. ADDITIONAL RANDOM SHAPES — sassy chaos
        ============================================================ */
     .sassy-shape {
       position: absolute;
@@ -266,6 +380,7 @@
       animation: morphShape 12s infinite alternate;
       filter: blur(1px);
       z-index: 1;
+      pointer-events: none;
     }
 
     .sassy-shape-2 {
@@ -280,12 +395,18 @@
     }
 
     @keyframes morphShape {
-      0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; transform: rotate(0deg) scale(1); }
-      100% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; transform: rotate(180deg) scale(1.5); }
+      0% {
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        transform: rotate(0deg) scale(1);
+      }
+      100% {
+        border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+        transform: rotate(180deg) scale(1.5);
+      }
     }
 
     /* ============================================================
-       LAYOUT & UTILITY — keep everything centered and clean
+       9. LAYOUT & UTILITY — keep everything centered and clean
        ============================================================ */
     .center-wrap {
       position: relative;
@@ -296,7 +417,6 @@
       justify-content: center;
     }
 
-    /* Add a soft vignette overlay */
     .vignette {
       position: fixed;
       top: 0;
@@ -308,7 +428,6 @@
       z-index: 30;
     }
 
-    /* Extra sassy underline animation */
     .underline-glow {
       position: absolute;
       bottom: 20%;
@@ -321,14 +440,20 @@
       animation: underlineSway 3s infinite alternate ease-in-out;
       z-index: 18;
       border-radius: 100%;
+      pointer-events: none;
     }
 
     @keyframes underlineSway {
-      0% { transform: translateX(-50%) scaleX(0.7); opacity: 0.6; }
-      100% { transform: translateX(-50%) scaleX(1.2); opacity: 1; }
+      0% {
+        transform: translateX(-50%) scaleX(0.7);
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateX(-50%) scaleX(1.2);
+        opacity: 1;
+      }
     }
 
-    /* Sassy side ornaments — little stars */
     .star-ornament {
       position: absolute;
       font-size: 2.5rem;
@@ -356,22 +481,176 @@
     }
 
     @keyframes starFloat {
-      0% { opacity: 0.3; transform: translateY(0) rotate(-15deg) scale(0.9); }
-      100% { opacity: 0.9; transform: translateY(-30px) rotate(5deg) scale(1.2); }
+      0% {
+        opacity: 0.3;
+        transform: translateY(0) rotate(-15deg) scale(0.9);
+      }
+      100% {
+        opacity: 0.9;
+        transform: translateY(-30px) rotate(5deg) scale(1.2);
+      }
     }
 
     /* ============================================================
-       RESPONSIVE TWEAKS — keep sass on all screens
+       10. EXTRA SASSY HIDDEN DETAILS — pure CSS, no visible text
+       ============================================================ */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(255, 150, 220, 0.02) 0px,
+        rgba(255, 150, 220, 0.02) 20px,
+        transparent 20px,
+        transparent 40px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 200vmax;
+      height: 200vmax;
+      background: conic-gradient(
+        from 0deg at 50% 50%,
+        transparent,
+        rgba(255, 100, 180, 0.03),
+        transparent,
+        rgba(100, 150, 255, 0.03),
+        transparent
+      );
+      transform: translate(-50%, -50%);
+      animation: rotateBeam 40s infinite linear;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes rotateBeam {
+      0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+      100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    /* ============================================================
+       11. MORE SASSY DECORATIONS — floating glyphs (invisible text)
+       ============================================================ */
+    .sassy-glyph {
+      position: absolute;
+      color: rgba(255, 150, 220, 0.06);
+      font-size: 4rem;
+      font-weight: 900;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      animation: glyphFloat 20s infinite linear;
+    }
+
+    .sassy-glyph:nth-child(1) {
+      top: 8%;
+      left: 12%;
+      animation-duration: 18s;
+    }
+
+    .sassy-glyph:nth-child(2) {
+      top: 75%;
+      right: 10%;
+      animation-duration: 24s;
+      animation-direction: reverse;
+    }
+
+    .sassy-glyph:nth-child(3) {
+      bottom: 15%;
+      left: 8%;
+      animation-duration: 30s;
+    }
+
+    @keyframes glyphFloat {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate(40px, -30px) rotate(180deg);
+      }
+      100% {
+        transform: translate(0, 0) rotate(360deg);
+      }
+    }
+
+    /* ============================================================
+       12. GLOWING ORBS — extra sassy atmosphere
+       ============================================================ */
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 0;
+      animation: orbPulse 8s infinite alternate ease-in-out;
+    }
+
+    .glow-orb-1 {
+      width: 30vmin;
+      height: 30vmin;
+      background: #ff66b2;
+      top: 10%;
+      right: 15%;
+    }
+
+    .glow-orb-2 {
+      width: 25vmin;
+      height: 25vmin;
+      background: #66b2ff;
+      bottom: 10%;
+      left: 10%;
+      animation-delay: 2s;
+    }
+
+    .glow-orb-3 {
+      width: 20vmin;
+      height: 20vmin;
+      background: #d58aff;
+      top: 50%;
+      left: 50%;
+      animation-delay: 4s;
+    }
+
+    @keyframes orbPulse {
+      0% {
+        opacity: 0.15;
+        transform: scale(0.8);
+      }
+      100% {
+        opacity: 0.4;
+        transform: scale(1.2);
+      }
+    }
+
+    /* ============================================================
+       13. RESPONSIVE TWEAKS — keep sass on all screens
        ============================================================ */
     @media (max-width: 600px) {
       .sassy-word {
         font-size: clamp(2.8rem, 15vw, 6rem);
         letter-spacing: 0.08em;
       }
+
       .deco-ring-3 {
         width: 130vmin;
         height: 130vmin;
       }
+
       .orbit-dot {
         width: 6px;
         height: 6px;
@@ -429,6 +708,17 @@
   <div class="star-ornament right">✧ ✦ ✧</div>
 
   <!-- ============================================================
+       EXTRA SASSY GLYPHS & GLOW ORBS
+       ============================================================ -->
+  <div class="sassy-glyph">✧</div>
+  <div class="sassy-glyph">✦</div>
+  <div class="sassy-glyph">✩</div>
+
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
+  <div class="glow-orb glow-orb-3"></div>
+
+  <!-- ============================================================
        THE ONLY WORD — Uthrisar (no other text in the page)
        ============================================================ -->
   <div class="center-wrap">
@@ -452,7 +742,13 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: repeating-linear-gradient(45deg, rgba(255, 150, 220, 0.02) 0px, rgba(255, 150, 220, 0.02) 20px, transparent 20px, transparent 40px);
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(255, 150, 220, 0.02) 0px,
+        rgba(255, 150, 220, 0.02) 20px,
+        transparent 20px,
+        transparent 40px
+      );
       pointer-events: none;
       z-index: 0;
     }
@@ -465,7 +761,14 @@
       left: 50%;
       width: 200vmax;
       height: 200vmax;
-      background: conic-gradient(from 0deg at 50% 50%, transparent, rgba(255, 100, 180, 0.03), transparent, rgba(100, 150, 255, 0.03), transparent);
+      background: conic-gradient(
+        from 0deg at 50% 50%,
+        transparent,
+        rgba(255, 100, 180, 0.03),
+        transparent,
+        rgba(100, 150, 255, 0.03),
+        transparent
+      );
       transform: translate(-50%, -50%);
       animation: rotateBeam 40s infinite linear;
       pointer-events: none;
@@ -473,8 +776,39 @@
     }
 
     @keyframes rotateBeam {
-      0% { transform: translate(-50%, -50%) rotate(0deg); }
-      100% { transform: translate(-50%, -50%) rotate(360deg); }
+      0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+      100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    /* Extra sassy underline animation */
+    .underline-glow {
+      position: absolute;
+      bottom: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60vmin;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #ff66b2, #ffb3d9, #ff66b2, transparent);
+      filter: blur(4px);
+      animation: underlineSway 3s infinite alternate ease-in-out;
+      z-index: 18;
+      border-radius: 100%;
+      pointer-events: none;
+    }
+
+    @keyframes underlineSway {
+      0% {
+        transform: translateX(-50%) scaleX(0.7);
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateX(-50%) scaleX(1.2);
+        opacity: 1;
+      }
     }
   </style>
 </body>
