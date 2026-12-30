@@ -1,411 +1,481 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="keywords" content="Uthrisar Boro, portfolio, jigar, full stack dev, personal portfolio lifecodes, portfolio design, portfolio website, personal portfolio" />
-    <meta name="description" content="Welcome to Uthri's Portfolio. Full-Stack Web Developer and Android App Developer" />
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <!-- Favicon -->
-    <link id='favicon' rel="shortcut icon" href="./assets/images/photos.ico" type="image/x-png">
-    <title>Uthrisar</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uthrisar · sassy</title>
+  <style>
+    /* ============================================================
+       RESET & GLOBAL STYLES — ultra-sassy foundation
+       ============================================================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 30%, #1b0e1f, #0a0510 80%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      position: relative;
+      cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="27" viewBox="0 0 24 27"><circle cx="12" cy="12" r="10" fill="%23ff99cc" opacity="0.6" /><circle cx="12" cy="12" r="6" fill="%23ff66aa" /></svg>') 12 12, auto;
+    }
+
+    /* ============================================================
+       FLOATING BACKGROUND PARTICLES — sassy sparkle dust
+       ============================================================ */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.7;
+      filter: blur(0.5px);
+      animation: floatParticle 8s infinite alternate ease-in-out;
+    }
+
+    @keyframes floatParticle {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+      50% { opacity: 0.9; }
+      100% { transform: translate(20px, -25px) scale(1.3); opacity: 0.5; }
+    }
+
+    /* ============================================================
+       DECORATIVE RINGS / LINES — sassy geometry
+       ============================================================ */
+    .deco-ring {
+      position: absolute;
+      border: 1.5px dashed rgba(255, 120, 200, 0.25);
+      border-radius: 50%;
+      width: 60vmin;
+      height: 60vmin;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(0deg);
+      animation: spinSlow 40s infinite linear;
+      z-index: 1;
+      pointer-events: none;
+      box-shadow: 0 0 30px rgba(255, 100, 180, 0.2);
+    }
+
+    .deco-ring-2 {
+      width: 85vmin;
+      height: 85vmin;
+      border: 2px dotted rgba(200, 150, 255, 0.3);
+      animation: spinSlow 60s infinite reverse;
+      box-shadow: 0 0 60px rgba(180, 100, 255, 0.15);
+    }
+
+    .deco-ring-3 {
+      width: 110vmin;
+      height: 110vmin;
+      border: 1px solid rgba(255, 200, 250, 0.15);
+      animation: spinSlow 90s infinite linear;
+    }
+
+    @keyframes spinSlow {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* ============================================================
+       ORBITING DOTS — sassy little satellites
+       ============================================================ */
+    .orbit-dot {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #ffb3d9;
+      border-radius: 50%;
+      box-shadow: 0 0 20px #ff66b2, 0 0 40px #ff1493;
+      top: 50%;
+      left: 50%;
+      transform-origin: 0 0;
+      z-index: 2;
+      animation: orbitMove 12s infinite linear;
+    }
+
+    .orbit-dot:nth-child(1) { animation-duration: 14s; background: #f0a6ff; box-shadow: 0 0 25px #d58aff; }
+    .orbit-dot:nth-child(2) { animation-duration: 18s; background: #b3e0ff; box-shadow: 0 0 25px #66b2ff; }
+    .orbit-dot:nth-child(3) { animation-duration: 22s; background: #ffd966; box-shadow: 0 0 25px #ffb300; }
+
+    @keyframes orbitMove {
+      0% { transform: rotate(0deg) translateX(28vmin) rotate(0deg); }
+      100% { transform: rotate(360deg) translateX(28vmin) rotate(-360deg); }
+    }
+
+    /* ============================================================
+       MAIN WORD — Uthrisar with sassy glow & attitude
+       ============================================================ */
+    .word-container {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100vh;
+      pointer-events: none;
+    }
+
+    .sassy-word {
+      font-size: clamp(4rem, 18vw, 12rem);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff0f9;
+      text-shadow: 
+        0 0 10px #ff99cc,
+        0 0 20px #ff66b2,
+        0 0 40px #ff1493,
+        0 0 80px #d6006e,
+        0 0 120px #a1004f,
+        0 0 200px #5e0030;
+      transform: rotate(-2deg) scale(1.02);
+      animation: sassyPulse 3s infinite alternate ease-in-out, 
+                 sassyWiggle 6s infinite ease-in-out;
+      transition: all 0.3s;
+      font-family: 'Poppins', 'Segoe UI', 'Arial Black', sans-serif;
+      -webkit-text-stroke: 2px rgba(255, 200, 230, 0.3);
+      paint-order: stroke fill;
+      white-space: nowrap;
+      filter: drop-shadow(0 0 25px #ff66b2);
+      position: relative;
+    }
+
+    @keyframes sassyPulse {
+      0% { text-shadow: 0 0 10px #ff99cc, 0 0 20px #ff66b2, 0 0 40px #ff1493, 0 0 80px #d6006e, 0 0 120px #a1004f, 0 0 200px #5e0030; }
+      100% { text-shadow: 0 0 18px #ffb3d9, 0 0 35px #ff88c2, 0 0 70px #ff2e9c, 0 0 120px #ff0080, 0 0 180px #b8005c, 0 0 280px #7a003a; }
+    }
+
+    @keyframes sassyWiggle {
+      0%, 100% { transform: rotate(-2deg) scale(1.02); }
+      25% { transform: rotate(2deg) scale(1.03); }
+      50% { transform: rotate(-1deg) scale(1.01); }
+      75% { transform: rotate(3deg) scale(1.04); }
+    }
+
+    /* ============================================================
+       GLITCH / DOUBLE EXPOSURE EFFECT — sassy digital edge
+       ============================================================ */
+    .sassy-word::before,
+    .sassy-word::after {
+      content: "Uthrisar";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      font-size: inherit;
+      -webkit-text-stroke: 0;
+      text-shadow: none;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    .sassy-word::before {
+      color: #ff99cc;
+      transform: translate(-3px, -3px);
+      animation: glitchBefore 3s infinite steps(1);
+      mix-blend-mode: screen;
+    }
+
+    .sassy-word::after {
+      color: #99ccff;
+      transform: translate(3px, 3px);
+      animation: glitchAfter 4s infinite steps(1);
+      mix-blend-mode: screen;
+    }
+
+    @keyframes glitchBefore {
+      0%, 100% { clip-path: inset(0 0 0 0); transform: translate(-3px, -3px); }
+      20% { clip-path: inset(20% 0 30% 0); transform: translate(-7px, -5px); }
+      40% { clip-path: inset(50% 0 20% 0); transform: translate(-3px, -3px); }
+      60% { clip-path: inset(10% 0 60% 0); transform: translate(-8px, -2px); }
+      80% { clip-path: inset(70% 0 5% 0); transform: translate(-4px, -8px); }
+    }
+
+    @keyframes glitchAfter {
+      0%, 100% { clip-path: inset(0 0 0 0); transform: translate(3px, 3px); }
+      20% { clip-path: inset(60% 0 10% 0); transform: translate(8px, 5px); }
+      40% { clip-path: inset(10% 0 70% 0); transform: translate(3px, 3px); }
+      60% { clip-path: inset(30% 0 50% 0); transform: translate(6px, 2px); }
+      80% { clip-path: inset(80% 0 0 0); transform: translate(4px, 7px); }
+    }
+
+    /* ============================================================
+       ADDITIONAL SASSY DETAILS — corner sparkles, crown, etc.
+       ============================================================ */
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: #ffe066;
+      clip-path: polygon(50% 0%, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0% 50%, 35% 35%);
+      opacity: 0.8;
+      animation: twinkle 2s infinite alternate;
+      box-shadow: 0 0 20px #ffcc00;
+      z-index: 5;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.2; transform: scale(0.7); }
+      100% { opacity: 1; transform: scale(1.3); }
+    }
+
+    /* Crown / tiara line above the word — sassy royalty */
+    .crown-line {
+      position: absolute;
+      top: 22%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40vmin;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #ff99cc, #ff66b2, #ff99cc, transparent);
+      border-radius: 50%;
+      filter: blur(3px);
+      z-index: 15;
+      opacity: 0.9;
+      animation: crownPulse 4s infinite alternate;
+    }
+
+    @keyframes crownPulse {
+      0% { opacity: 0.4; width: 30vmin; }
+      100% { opacity: 1; width: 48vmin; }
+    }
+
+    /* ============================================================
+       ADDITIONAL RANDOM SHAPES — sassy chaos
+       ============================================================ */
+    .sassy-shape {
+      position: absolute;
+      border: 2px solid rgba(255, 150, 220, 0.2);
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      width: 100px;
+      height: 100px;
+      top: 15%;
+      left: 10%;
+      animation: morphShape 12s infinite alternate;
+      filter: blur(1px);
+      z-index: 1;
+    }
+
+    .sassy-shape-2 {
+      width: 150px;
+      height: 150px;
+      top: 70%;
+      left: 80%;
+      border-color: rgba(200, 150, 255, 0.15);
+      animation-duration: 18s;
+      animation-direction: alternate-reverse;
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+
+    @keyframes morphShape {
+      0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; transform: rotate(0deg) scale(1); }
+      100% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; transform: rotate(180deg) scale(1.5); }
+    }
+
+    /* ============================================================
+       LAYOUT & UTILITY — keep everything centered and clean
+       ============================================================ */
+    .center-wrap {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Add a soft vignette overlay */
+    .vignette {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 50%, transparent 30%, rgba(0, 0, 0, 0.4) 100%);
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* Extra sassy underline animation */
+    .underline-glow {
+      position: absolute;
+      bottom: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60vmin;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #ff66b2, #ffb3d9, #ff66b2, transparent);
+      filter: blur(4px);
+      animation: underlineSway 3s infinite alternate ease-in-out;
+      z-index: 18;
+      border-radius: 100%;
+    }
+
+    @keyframes underlineSway {
+      0% { transform: translateX(-50%) scaleX(0.7); opacity: 0.6; }
+      100% { transform: translateX(-50%) scaleX(1.2); opacity: 1; }
+    }
+
+    /* Sassy side ornaments — little stars */
+    .star-ornament {
+      position: absolute;
+      font-size: 2.5rem;
+      color: #ffb3d9;
+      text-shadow: 0 0 30px #ff66b2, 0 0 60px #ff1493;
+      opacity: 0.6;
+      z-index: 10;
+      animation: starFloat 7s infinite alternate;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .star-ornament.left {
+      left: 6%;
+      top: 25%;
+      transform: rotate(-15deg);
+      animation-delay: 0.5s;
+    }
+
+    .star-ornament.right {
+      right: 6%;
+      bottom: 25%;
+      transform: rotate(20deg);
+      animation-delay: 2s;
+    }
+
+    @keyframes starFloat {
+      0% { opacity: 0.3; transform: translateY(0) rotate(-15deg) scale(0.9); }
+      100% { opacity: 0.9; transform: translateY(-30px) rotate(5deg) scale(1.2); }
+    }
+
+    /* ============================================================
+       RESPONSIVE TWEAKS — keep sass on all screens
+       ============================================================ */
+    @media (max-width: 600px) {
+      .sassy-word {
+        font-size: clamp(2.8rem, 15vw, 6rem);
+        letter-spacing: 0.08em;
+      }
+      .deco-ring-3 {
+        width: 130vmin;
+        height: 130vmin;
+      }
+      .orbit-dot {
+        width: 6px;
+        height: 6px;
+      }
+    }
+  </style>
 </head>
-<body oncontextmenu="return false">
+<body>
+  <!-- ============================================================
+       FLOATING PARTICLES — generated via inline style for randomness
+       ============================================================ -->
+  <div class="particle" style="width: 6px; height: 6px; background: #ff99cc; top: 10%; left: 15%; animation-duration: 7s; box-shadow: 0 0 15px #ff66b2;"></div>
+  <div class="particle" style="width: 12px; height: 12px; background: #d58aff; top: 80%; left: 85%; animation-duration: 11s; box-shadow: 0 0 25px #b266ff;"></div>
+  <div class="particle" style="width: 8px; height: 8px; background: #b3e0ff; top: 45%; left: 90%; animation-duration: 9s; box-shadow: 0 0 20px #66b2ff;"></div>
+  <div class="particle" style="width: 5px; height: 5px; background: #ffb3d9; top: 25%; left: 5%; animation-duration: 13s; box-shadow: 0 0 12px #ff66b2;"></div>
+  <div class="particle" style="width: 15px; height: 15px; background: #ffcc99; top: 70%; left: 20%; animation-duration: 15s; box-shadow: 0 0 30px #ff9900;"></div>
+  <div class="particle" style="width: 7px; height: 7px; background: #e6b3ff; top: 5%; left: 70%; animation-duration: 6s; box-shadow: 0 0 18px #bf80ff;"></div>
+  <div class="particle" style="width: 9px; height: 9px; background: #ff99cc; top: 92%; left: 40%; animation-duration: 12s; box-shadow: 0 0 22px #ff3399;"></div>
+  <div class="particle" style="width: 4px; height: 4px; background: #99ccff; top: 55%; left: 12%; animation-duration: 8s; box-shadow: 0 0 10px #3399ff;"></div>
+  <div class="particle" style="width: 11px; height: 11px; background: #ffb3d9; top: 38%; left: 78%; animation-duration: 14s; box-shadow: 0 0 28px #ff66b2;"></div>
+  <div class="particle" style="width: 6px; height: 6px; background: #ffd966; top: 18%; left: 55%; animation-duration: 10s; box-shadow: 0 0 16px #ffb300;"></div>
 
-<!-- pre loader -->
-<!-- <div class="loader-container">
-  <img draggable="false" src="./assets/images/preloader.gif" alt="">
-</div> -->
+  <!-- ============================================================
+       DECORATIVE RINGS & ORBITS — sassy geometry
+       ============================================================ -->
+  <div class="deco-ring"></div>
+  <div class="deco-ring deco-ring-2"></div>
+  <div class="deco-ring deco-ring-3"></div>
 
-<!-- navbar starts -->
-<header>
-        <a href="/" class="logo"><i class="fab fa-react"></i> uthrisar</a>
+  <!-- orbiting dots -->
+  <div class="orbit-dot"></div>
+  <div class="orbit-dot"></div>
+  <div class="orbit-dot"></div>
 
-        <div id="menu" class="fas fa-bars"></div>
-        <nav class="navbar">
-            <ul>
-            <li><a class="active" href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#work">Work</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-</header>
-<!-- navbar ends -->
+  <!-- random sassy shapes -->
+  <div class="sassy-shape"></div>
+  <div class="sassy-shape sassy-shape-2"></div>
 
+  <!-- sparkles (the twinkling stars) -->
+  <div class="sparkle" style="top: 12%; left: 22%; animation-delay: 0s;"></div>
+  <div class="sparkle" style="top: 85%; left: 78%; animation-delay: 0.7s; width: 10px; height: 10px;"></div>
+  <div class="sparkle" style="top: 45%; left: 88%; animation-delay: 1.2s; width: 6px; height: 6px;"></div>
+  <div class="sparkle" style="top: 70%; left: 8%; animation-delay: 0.3s;"></div>
+  <div class="sparkle" style="top: 30%; left: 92%; animation-delay: 1.8s; width: 12px; height: 12px;"></div>
+  <div class="sparkle" style="top: 55%; left: 4%; animation-delay: 0.9s;"></div>
+  <div class="sparkle" style="top: 8%; left: 45%; animation-delay: 2.1s;"></div>
+  <div class="sparkle" style="top: 92%; left: 50%; animation-delay: 1.4s; width: 7px; height: 7px;"></div>
 
-<!-- hero section starts -->
-<section class="home" id="home">
-    <div id="particles-js"></div>
+  <!-- crown lines & underline -->
+  <div class="crown-line"></div>
+  <div class="underline-glow"></div>
 
-    <div class="content">
-    <h2>Hi There,<br/> I'm <span>Uthrisar</span></h2>
-    <p>i am into <span class="typing-text"></span></p>
-    <a href="#about" class="btn"><span>About Me</span>
-      <i class="fas fa-arrow-circle-down"></i>
-    </a>
-    <div class="socials">
-        <ul class="social-icons">
-          <li><a class="linkedin" aria-label="LinkedIn" href="https://www.linkedin.com/in/uthrisar-khungur-boro-31ab31241/" target="_blank"><i class="fab fa-linkedin"></i></a></li> 
-          <li><a class="github" aria-label="GitHub" href="https://github.com/Uthrisar" target="_blank"><i class="fab fa-github"></i></a></li>
-          <li><a class="twitter" aria-label="Twitter" href="#" target="_blank"><i class="fab fa-twitter"></i></a></li>
-          <li><a class="facebook" aria-label="Facebook" href="https://www.facebook.com/dyy.boro" target="_blank"><i class="fab fa-facebook"></i></a></li>
-          <li><a class="instagram" aria-label="Instagram" href="https://www.instagram.com/uthrisar_kh_boro"><i class="fab fa-instagram" target="_blank"></i></a></li>
-          <li><a class="facebook" aria-label="Facebook" href="https://www.facebook.com/dyy.boro" target="_blank"><i class="fab fa-facebook"></i></a></li>
-        </ul>
-      </div>
-    </div>
-<div class="image">
-    <img draggable="false" class="tilt" src="./assets/images/face_aiai_gif.gif" alt="">
-</div>
-</section>
-<!-- hero section ends -->
+  <!-- sassy star ornaments (unicode) -->
+  <div class="star-ornament left">✦ ✧ ✦</div>
+  <div class="star-ornament right">✧ ✦ ✧</div>
 
-
-<!-- about section starts -->
-<section class="about" id="about">
-    <h2 class="heading"><i class="fas fa-user-alt"></i> About <span>Me</span></h2>
-    
-    <div class="row">
-
-    <div class="image">
-        <img draggable="false" class="tilt" src="./assets/images/uthri-2-png.png" alt="ukb_pic">
-    </div>
-    <div class="content">
-        <h3>I'm Uthrisar</h3>
-        <span class="tag">Full Stack Developer</span>
-        
-        <p><i>I am a Full-Stack developer based in Assam, India. 
-          Currently, I am doing B.Tech in M&C from IITG.
-          I am very passionate about improving my coding skills & developing applications & websites.
-          I build WebApps and Websites using MERN Stack.
-          Working for myself to improve my skills.
-          Love to build Full-Stack clones.</i> </p>
-        
-        <div class="box-container">
-            <!-- <div class="box">
-              <p><span> age: </span> 20</p>
-              <p><span> phone : </span> +91 XXX-XXX-XXXX</p>
-            </div> -->
-            <div class="box">
-              <p><span> email : </span> boro57174@gmail.com</p>
-              <p><span> place : </span> Assam, India - 781333</p>
-            </div>
-        </div>
-        
-        <div class="resumebtn">
-            <a href="#" target="_blank" class="btn"><span>Resume</span>
-                <i class="fas fa-chevron-right"></i>
-            </a>
-        </div>
-
-    </div>
-    </div>
-</section>
-<!-- about section ends -->
-
-<!-- skills section starts -->
-<section class="skills" id="skills">
-
-    <h2 class="heading"><i class="fas fa-laptop-code"></i> Skills & <span>Abilities</span></h2>
-
-    <div class="container">
-          <div class="row" id="skillsContainer">
-
-            <!-- <div class="bar">
-              <div class="info">
-                <img src="https://img.icons8.com/color/48/000000/adobe-xd.png"/>
-                <span>AdobeXD</span>
-              </div>
-            </div> -->
-
-      </div>
-</div>
-</section>
-<!-- skills section ends -->
-
-
-<!-- education section starts -->
-<section class="education" id="education">
-
-  <h1 class="heading"><i class="fas fa-graduation-cap"></i> My <span>Education</span></h1>
-
-    <p class="qoute">Education is not the learning of facts, but the training of the mind to think.</p>
-
-    <div class="box-container">
-
-    <div class="box">
-        <div class="image">
-        <img draggable="false" src="./assets/images/educat/iit_g.png" alt="">
-        </div>
-        <div class="content">
-        <h3>IIT Guwahati</h3>
-        <p>Mathematics & Computing</p>
-        <h4>2021-2025 | Pursuing</h4>
-        </div>
-    </div>
-
-    <div class="box">
-      <div class="image">
-      <img draggable="false" src="./assets/images/educat/arba.jpg" alt="">
-      </div>
-      <div class="content">
-      <h3>ARBA Pathsala</h3>
-      <p>Science Stream</p>
-      <h4>2018-2020 | Completed</h4>
-      </div>
-    </div>
-
-</div>
-</section>
-<!-- education section ends -->
-
-
-<!-- work project section starts -->
-<section class="work" id="work">
-
-  <h2 class="heading"><i class="fas fa-laptop-code"></i> Projects <span>Made</span></h2>
-
-  <div class="box-container">
-
-    <!-- <div class="box tilt">
-      <img draggable="false" src="./assets/images/projects/portfolio1.PNG" alt="" />
-      <div class="content">
-        <div class="tag">
-        <h3>Portfolio Website</h3>
-        </div>
-        <div class="desc">
-          <p>Personal portfolio website. Don't need much info about it, just scroll down. You're here only!</p>
-          <div class="btns">
-            <a href="#" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>
-            <a href="https://github.com/jigar-sable/Portfolio-Website" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
-          </div>
-        </div>
-      </div>
-    </div> -->
-
-</div>
-
-<div class="viewall">
-  <a href="./projects" class="btn"><span>View All</span>
-    <i class="fas fa-arrow-right"></i>
-</a>
-</div>
-
-</section>
-<!-- work project section ends -->
-
-<!-- experience section starts -->
-<section class="experience" id="experience">
-
-  <h2 class="heading"><i class="fas fa-briefcase"></i> Experience </h2>
-
-  <div class="timeline">
-
-    <div class="container right">
-      <div class="content">
-        <div class="tag">
-          <h2>VirtuWave Technologies</h2>
-        </div>
-        <div class="desc">
-            <h3>Full Stack Developer</h3>
-            <p>Oct 2021 - present</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="container left">
-      <div class="content">
-        <div class="tag">
-          <h2>SynthoTech Labs</h2>
-        </div>
-        <div class="desc">
-            <h3>Web Developer</h3>
-            <p>June 2021 - Dec 2021</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="container right">
-      <div class="content">
-        <div class="tag">
-          <h2>InfinityWave Systems</h2>
-        </div>
-        <div class="desc">
-            <h3>Website Developer</h3>
-            <p>May 2021 - June 2021</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="container left">
-      <div class="content">
-        <div class="tag">
-          <h2>InfinityWave Systems</h2>
-        </div>
-        <div class="desc">
-            <h3>Mobile Application Developer</h3>
-            <p>April 2021 - May 2021</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="container right">
-      <div class="content">
-        <div class="tag">
-          <h2>QuantumPulse Technologies</h2>
-        </div>
-        <div class="desc">
-            <h3>Wordpress Developer</h3>
-            <p>April 2021 - April 2021</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="container left">
-      <div class="content">
-        <div class="tag">
-          <h2>StellarSys Solutions</h2>
-        </div>
-        <div class="desc">
-            <h3>Web Development</h3>
-            <p>March 2021 - April 2021</p>
-        </div>
-      </div>
+  <!-- ============================================================
+       THE ONLY WORD — Uthrisar (no other text in the page)
+       ============================================================ -->
+  <div class="center-wrap">
+    <div class="word-container">
+      <div class="sassy-word" aria-label="Uthrisar">Uthrisar</div>
     </div>
   </div>
 
-  <div class="morebtn">
-    <a href="./experience" class="btn"><span>View All</span>
-      <i class="fas fa-arrow-right"></i>
-  </a>
-  </div>
+  <!-- soft vignette overlay for depth -->
+  <div class="vignette"></div>
 
-</div>
+  <!-- ============================================================
+       ADDITIONAL SASSY HIDDEN DETAILS (pure CSS, no visible text)
+       ============================================================ -->
+  <style>
+    /* Extra pseudo elements for even more sass — invisible but add depth */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(45deg, rgba(255, 150, 220, 0.02) 0px, rgba(255, 150, 220, 0.02) 20px, transparent 20px, transparent 40px);
+      pointer-events: none;
+      z-index: 0;
+    }
 
-</section>
-<!-- experience section ends -->
+    /* A subtle rotating light beam in the background */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 200vmax;
+      height: 200vmax;
+      background: conic-gradient(from 0deg at 50% 50%, transparent, rgba(255, 100, 180, 0.03), transparent, rgba(100, 150, 255, 0.03), transparent);
+      transform: translate(-50%, -50%);
+      animation: rotateBeam 40s infinite linear;
+      pointer-events: none;
+      z-index: 0;
+    }
 
-<!-- contact section starts -->
-<section class="contact" id="contact">
-  
-  <h2 class="heading"><i class="fas fa-headset"></i> Get in <span>Touch</span></h2>
-
-  <div class="container">
-    <div class="content">
-      <div class="image-box">
-        <img draggable="false" src="./assets/images/contact1.png" alt="">
-      </div>
-    <form id="contact-form">
-      
-      <div class="form-group">
-        <div class="field">
-          <input type="text" name="name" placeholder="Name" required>
-          <i class='fas fa-user'></i>
-        </div>
-        <div class="field">
-          <input type="text" name="email" placeholder="Email" required>
-          <i class='fas fa-envelope'></i>
-        </div>
-        <div class="field">
-          <input type="text" name="phone" placeholder="Phone">
-          <i class='fas fa-phone-alt'></i>
-        </div>
-        <div class="message">
-        <textarea placeholder="Message" name="message" required></textarea>
-        <i class="fas fa-comment-dots"></i>
-        </div>
-        </div>
-      <div class="button-area">
-        <button type="submit">
-          Submit <i class="fa fa-paper-plane"></i></button>
-      </div>
-    </form>
-  </div>
-  </div>
-</section>
-<!-- contact section ends -->
-
-
-<!-- footer section starts -->
-<section class="footer">
-
-  <div class="box-container">
-
-      <div class="box">
-          <h3>Uthri's Portfolio</h3>
-          <p>Thank you for visiting my personal portfolio website. Connect with me over socials. <br/> <br/> Keep Rising 🚀. Connect with me over live chat!</p>
-      </div>
-
-      <div class="box">
-          <h3>quick links</h3>
-          <a href="#home"><i class="fas fa-chevron-circle-right"></i> home</a>
-          <a href="#about"><i class="fas fa-chevron-circle-right"></i> about</a>
-          <a href="#skills"><i class="fas fa-chevron-circle-right"></i> skills</a>
-          <a href="#education"><i class="fas fa-chevron-circle-right"></i> education</a>
-          <a href="#work"><i class="fas fa-chevron-circle-right"></i> work</a>
-          <a href="#experience"><i class="fas fa-chevron-circle-right"></i> experience</a>
-      </div>
-
-      <div class="box">
-          <h3>contact info</h3>
-          <p> <i class="fas fa-phone"></i>+91 8761824964</p>
-          <p> <i class="fas fa-envelope"></i>boro57174@gmail.com</p>
-          <p> <i class="fas fa-map-marked-alt"></i>Assam, India-781333</p>
-          <div class="share">
-
-              <a href="https://www.linkedin.com/in/uthrisar-khungur-boro-31ab31241/" class="fab fa-linkedin" aria-label="LinkedIn" target="_blank"></a>
-              <a href="https://github.com/Uthrisar" class="fab fa-github" aria-label="GitHub" target="_blank"></a>
-              <a href="mailto:boro57174@gmail.com" class="fas fa-envelope" aria-label="Mail" target="_blank"></a>
-              <a href="#" class="fab fa-twitter" aria-label="Twitter" target="_blank"></a>
-              <a href="#" class="fab fa-telegram-plane" aria-label="Telegram" target="_blank"></a>
-          </div>
-      </div>
-  </div>
-
-  <h1 class="credit">Designed with <i class="fa fa-heart pulse"></i> by <a href="https://www.linkedin.com/in/uthrisar-khungur-boro-31ab31241/"> Uthrisar</a></h1>
-
-</section>
-<!-- footer section ends -->
-
-
-<!-- scroll top btn -->
-<a href="#home" aria-label="ScrollTop" class="fas fa-angle-up" id="scroll-top"></a>
-<!-- scroll back to top -->
-
-
-<!-- ==== ALL MAJOR JAVASCRIPT CDNS STARTS ==== -->
-<!-- jquery cdn -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-<!-- typed.js cdn -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.5/typed.min.js" integrity="sha512-1KbKusm/hAtkX5FScVR5G36wodIMnVd/aP04af06iyQTkD17szAMGNmxfNH+tEuFp3Og/P5G32L1qEC47CZbUQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-<!-- particle.js links -->
-<script src="./assets/js/particles.min.js"></script>
-<script src="./assets/js/app.js"></script>
-
-<!-- vanilla tilt.js links -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js" integrity="sha512-SttpKhJqONuBVxbRcuH0wezjuX+BoFoli0yPsnrAADcHsQMW8rkR84ItFHGIkPvhnlRnE2FaifDOUw+EltbuHg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-<!-- scroll reveal anim -->
-<script src="https://unpkg.com/scrollreveal"></script>
-
-<script
-      type="text/javascript"
-      src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"
-    ></script>
-
-<!-- ==== ALL MAJOR JAVASCRIPT CDNS ENDS ==== -->
-
-<script src="./assets/js/script.js"></script>
-
+    @keyframes rotateBeam {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+  </style>
 </body>
 </html>
