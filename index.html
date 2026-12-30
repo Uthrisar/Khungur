@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Uthrisar — a sassy, unique, and attractive single-word showcase.">
+  <meta name="theme-color" content="#0a0510">
   <title>Uthrisar · sassy</title>
 
   <!-- ============================================================
@@ -24,10 +25,17 @@
       color: #1a0a14;
     }
 
+    *::-moz-selection {
+      background: #ff66b2;
+      color: #1a0a14;
+    }
+
     html {
       scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      font-size: 16px;
     }
 
     body {
@@ -41,6 +49,9 @@
       position: relative;
       cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="27" viewBox="0 0 24 27"><circle cx="12" cy="12" r="10" fill="%23ff99cc" opacity="0.6" /><circle cx="12" cy="12" r="6" fill="%23ff66aa" /></svg>') 12 12, auto;
       -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
     }
 
     /* ============================================================
@@ -54,6 +65,15 @@
       opacity: 0.7;
       filter: blur(0.5px);
       animation: floatParticle 8s infinite alternate ease-in-out;
+      will-change: transform, opacity;
+    }
+
+    .particle:nth-child(odd) {
+      animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+    }
+
+    .particle:nth-child(even) {
+      animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
 
     @keyframes floatParticle {
@@ -86,6 +106,7 @@
       z-index: 1;
       pointer-events: none;
       box-shadow: 0 0 30px rgba(255, 100, 180, 0.2);
+      will-change: transform;
     }
 
     .deco-ring-2 {
@@ -101,6 +122,21 @@
       height: 110vmin;
       border: 1px solid rgba(255, 200, 250, 0.15);
       animation: spinSlow 90s infinite linear;
+    }
+
+    .deco-ring-4 {
+      width: 140vmin;
+      height: 140vmin;
+      border: 2px dashed rgba(150, 200, 255, 0.12);
+      animation: spinSlow 120s infinite reverse;
+      box-shadow: 0 0 100px rgba(100, 150, 255, 0.1);
+    }
+
+    .deco-ring-5 {
+      width: 175vmin;
+      height: 175vmin;
+      border: 1px dotted rgba(255, 150, 220, 0.1);
+      animation: spinSlow 150s infinite linear;
     }
 
     @keyframes spinSlow {
@@ -127,6 +163,7 @@
       transform-origin: 0 0;
       z-index: 2;
       animation: orbitMove 12s infinite linear;
+      will-change: transform;
     }
 
     .orbit-dot:nth-child(1) {
@@ -145,6 +182,22 @@
       animation-duration: 22s;
       background: #ffd966;
       box-shadow: 0 0 25px #ffb300;
+    }
+
+    .orbit-dot:nth-child(4) {
+      animation-duration: 26s;
+      background: #ff99cc;
+      box-shadow: 0 0 25px #ff3399;
+      width: 7px;
+      height: 7px;
+    }
+
+    .orbit-dot:nth-child(5) {
+      animation-duration: 30s;
+      background: #99ffcc;
+      box-shadow: 0 0 25px #00cc88;
+      width: 6px;
+      height: 6px;
     }
 
     @keyframes orbitMove {
@@ -193,6 +246,7 @@
       white-space: nowrap;
       filter: drop-shadow(0 0 25px #ff66b2);
       position: relative;
+      will-change: transform, text-shadow;
     }
 
     @keyframes sassyPulse {
@@ -326,6 +380,7 @@
       box-shadow: 0 0 20px #ffcc00;
       z-index: 5;
       pointer-events: none;
+      will-change: transform, opacity;
     }
 
     @keyframes twinkle {
@@ -392,6 +447,27 @@
       animation-duration: 18s;
       animation-direction: alternate-reverse;
       border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+
+    .sassy-shape-3 {
+      width: 80px;
+      height: 80px;
+      top: 40%;
+      left: 85%;
+      border-color: rgba(150, 220, 255, 0.12);
+      animation-duration: 24s;
+      border-radius: 40% 60% 70% 30% / 50% 40% 60% 50%;
+    }
+
+    .sassy-shape-4 {
+      width: 120px;
+      height: 120px;
+      top: 80%;
+      left: 25%;
+      border-color: rgba(255, 200, 150, 0.12);
+      animation-duration: 30s;
+      animation-direction: alternate-reverse;
+      border-radius: 55% 45% 35% 65% / 45% 55% 45% 55%;
     }
 
     @keyframes morphShape {
@@ -575,6 +651,19 @@
       animation-duration: 30s;
     }
 
+    .sassy-glyph:nth-child(4) {
+      top: 30%;
+      right: 20%;
+      animation-duration: 36s;
+      animation-direction: reverse;
+    }
+
+    .sassy-glyph:nth-child(5) {
+      bottom: 30%;
+      right: 25%;
+      animation-duration: 42s;
+    }
+
     @keyframes glyphFloat {
       0% {
         transform: translate(0, 0) rotate(0deg);
@@ -626,6 +715,24 @@
       animation-delay: 4s;
     }
 
+    .glow-orb-4 {
+      width: 35vmin;
+      height: 35vmin;
+      background: #ffb3d9;
+      bottom: 25%;
+      right: 20%;
+      animation-delay: 1s;
+    }
+
+    .glow-orb-5 {
+      width: 18vmin;
+      height: 18vmin;
+      background: #99ffcc;
+      top: 25%;
+      left: 25%;
+      animation-delay: 3s;
+    }
+
     @keyframes orbPulse {
       0% {
         opacity: 0.15;
@@ -651,9 +758,50 @@
         height: 130vmin;
       }
 
+      .deco-ring-4 {
+        width: 160vmin;
+        height: 160vmin;
+      }
+
       .orbit-dot {
         width: 6px;
         height: 6px;
+      }
+
+      .glow-orb-1,
+      .glow-orb-4 {
+        opacity: 0.15;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .sassy-word {
+        font-size: clamp(2.2rem, 13vw, 4.5rem);
+      }
+
+      .star-ornament {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* ============================================================
+       14. REDUCED MOTION — respect user preferences (sassy but kind)
+       ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .sassy-word {
+        text-shadow:
+          0 0 20px #ff66b2,
+          0 0 60px #ff1493,
+          0 0 120px #a1004f;
       }
     }
   </style>
@@ -672,6 +820,12 @@
   <div class="particle" style="width: 4px; height: 4px; background: #99ccff; top: 55%; left: 12%; animation-duration: 8s; box-shadow: 0 0 10px #3399ff;"></div>
   <div class="particle" style="width: 11px; height: 11px; background: #ffb3d9; top: 38%; left: 78%; animation-duration: 14s; box-shadow: 0 0 28px #ff66b2;"></div>
   <div class="particle" style="width: 6px; height: 6px; background: #ffd966; top: 18%; left: 55%; animation-duration: 10s; box-shadow: 0 0 16px #ffb300;"></div>
+  <div class="particle" style="width: 10px; height: 10px; background: #cc99ff; top: 62%; left: 35%; animation-duration: 16s; box-shadow: 0 0 20px #9933ff;"></div>
+  <div class="particle" style="width: 5px; height: 5px; background: #ffb3b3; top: 33%; left: 92%; animation-duration: 18s; box-shadow: 0 0 12px #ff6666;"></div>
+  <div class="particle" style="width: 8px; height: 8px; background: #b3ffd9; top: 85%; left: 8%; animation-duration: 20s; box-shadow: 0 0 16px #00cc88;"></div>
+  <div class="particle" style="width: 13px; height: 13px; background: #ffb3e6; top: 48%; left: 65%; animation-duration: 17s; box-shadow: 0 0 26px #ff66cc;"></div>
+  <div class="particle" style="width: 7px; height: 7px; background: #b3ccff; top: 78%; left: 52%; animation-duration: 19s; box-shadow: 0 0 18px #6699ff;"></div>
+  <div class="particle" style="width: 9px; height: 9px; background: #ffe0b3; top: 3%; left: 38%; animation-duration: 21s; box-shadow: 0 0 22px #ffaa00;"></div>
 
   <!-- ============================================================
        DECORATIVE RINGS & ORBITS — sassy geometry
@@ -679,8 +833,12 @@
   <div class="deco-ring"></div>
   <div class="deco-ring deco-ring-2"></div>
   <div class="deco-ring deco-ring-3"></div>
+  <div class="deco-ring deco-ring-4"></div>
+  <div class="deco-ring deco-ring-5"></div>
 
   <!-- orbiting dots -->
+  <div class="orbit-dot"></div>
+  <div class="orbit-dot"></div>
   <div class="orbit-dot"></div>
   <div class="orbit-dot"></div>
   <div class="orbit-dot"></div>
@@ -688,6 +846,8 @@
   <!-- random sassy shapes -->
   <div class="sassy-shape"></div>
   <div class="sassy-shape sassy-shape-2"></div>
+  <div class="sassy-shape sassy-shape-3"></div>
+  <div class="sassy-shape sassy-shape-4"></div>
 
   <!-- sparkles (the twinkling stars) -->
   <div class="sparkle" style="top: 12%; left: 22%; animation-delay: 0s;"></div>
@@ -698,6 +858,10 @@
   <div class="sparkle" style="top: 55%; left: 4%; animation-delay: 0.9s;"></div>
   <div class="sparkle" style="top: 8%; left: 45%; animation-delay: 2.1s;"></div>
   <div class="sparkle" style="top: 92%; left: 50%; animation-delay: 1.4s; width: 7px; height: 7px;"></div>
+  <div class="sparkle" style="top: 20%; left: 68%; animation-delay: 0.5s; width: 9px; height: 9px;"></div>
+  <div class="sparkle" style="top: 65%; left: 32%; animation-delay: 1.6s; width: 5px; height: 5px;"></div>
+  <div class="sparkle" style="top: 40%; left: 18%; animation-delay: 2.4s;"></div>
+  <div class="sparkle" style="top: 78%; left: 60%; animation-delay: 0.2s; width: 11px; height: 11px;"></div>
 
   <!-- crown lines & underline -->
   <div class="crown-line"></div>
@@ -713,10 +877,14 @@
   <div class="sassy-glyph">✧</div>
   <div class="sassy-glyph">✦</div>
   <div class="sassy-glyph">✩</div>
+  <div class="sassy-glyph">✪</div>
+  <div class="sassy-glyph">✫</div>
 
   <div class="glow-orb glow-orb-1"></div>
   <div class="glow-orb glow-orb-2"></div>
   <div class="glow-orb glow-orb-3"></div>
+  <div class="glow-orb glow-orb-4"></div>
+  <div class="glow-orb glow-orb-5"></div>
 
   <!-- ============================================================
        THE ONLY WORD — Uthrisar (no other text in the page)
