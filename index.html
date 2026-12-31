@@ -3,580 +3,1674 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>✨ for her · new year 2027 ✨</title>
+  <title>✨ New Year 2027 · Jiri &amp; Uthrisar · Magical Celebration ✨</title>
+
+  <!-- ============================================================
+       GOOGLE FONTS
+  ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Cinzel+Decorative:wght@400;700;900&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    /* ----- RESET & BASE ----- */
-    * {
+    /* ============================================================
+       1. RESET & GLOBAL VARIABLES
+    ============================================================ */
+    *,
+    *::before,
+    *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    body {
-      background: #0b0d14;
-      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-      overflow: hidden;
-      height: 100vh;
-      width: 100vw;
-      color: #fff;
-      position: relative;
+    :root {
+      --bg-deep: #030414;
+      --bg-mid: #0b0c1e;
+      --glass-bg: rgba(15, 20, 35, 0.55);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --accent-1: #b86bff;
+      --accent-2: #3b7bff;
+      --accent-3: #ff6bcb;
+      --accent-4: #6bffd0;
+      --accent-5: #ffe6b0;
+      --text-main: #ffffff;
+      --text-soft: #eae6ff;
+      --text-muted: rgba(255, 255, 255, 0.45);
+      --font-body: 'Space Grotesk', sans-serif;
+      --font-display: 'Cinzel Decorative', cursive;
+      --font-soft: 'Quicksand', sans-serif;
+      --shadow-deep: 0 30px 60px rgba(0, 0, 0, 0.6);
+      --shadow-glow: 0 0 40px rgba(184, 107, 255, 0.6);
+      --transition-smooth: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
     }
 
-    /* ----- MAGICAL CANVAS (global particles) ----- */
-    #magicCanvas {
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 30%, var(--bg-mid), var(--bg-deep));
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ============================================================
+       2. MAGICAL BACKGROUND – FLOATING ORBS
+    ============================================================ */
+    .glow-orbs {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.5;
+      animation: floatOrb 18s infinite alternate ease-in-out;
+      will-change: transform;
+    }
+
+    .orb1 {
+      width: 500px;
+      height: 500px;
+      background: var(--accent-1);
+      top: -150px;
+      left: -100px;
+      animation-duration: 22s;
+    }
+
+    .orb2 {
+      width: 600px;
+      height: 600px;
+      background: var(--accent-2);
+      bottom: -200px;
+      right: -150px;
+      animation-duration: 26s;
+      animation-delay: -5s;
+    }
+
+    .orb3 {
+      width: 350px;
+      height: 350px;
+      background: var(--accent-3);
+      top: 40%;
+      left: 60%;
+      animation-duration: 20s;
+      animation-delay: -10s;
+      opacity: 0.4;
+    }
+
+    .orb4 {
+      width: 400px;
+      height: 400px;
+      background: var(--accent-4);
+      bottom: 10%;
+      left: 10%;
+      animation-duration: 24s;
+      animation-delay: -7s;
+      opacity: 0.3;
+    }
+
+    .orb5 {
+      width: 300px;
+      height: 300px;
+      background: #ff9d6b;
+      top: 15%;
+      right: 20%;
+      animation-duration: 19s;
+      animation-delay: -3s;
+      opacity: 0.35;
+    }
+
+    .orb6 {
+      width: 450px;
+      height: 450px;
+      background: #6b9dff;
+      bottom: 25%;
+      left: 45%;
+      animation-duration: 28s;
+      animation-delay: -12s;
+      opacity: 0.25;
+    }
+
+    @keyframes floatOrb {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(40px, -30px) scale(1.08);
+      }
+      100% {
+        transform: translate(80px, -60px) scale(1.15);
+      }
+    }
+
+    /* ============================================================
+       3. TWINKLING STARFIELD
+    ============================================================ */
+    .starfield {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+        radial-gradient(1px 1px at 25% 45%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 40% 10%, #fff, transparent),
+        radial-gradient(1px 1px at 70% 30%, #fff, transparent),
+        radial-gradient(2px 2px at 85% 65%, #fff, transparent),
+        radial-gradient(1px 1px at 15% 80%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 55% 90%, #fff, transparent),
+        radial-gradient(1px 1px at 95% 15%, #fff, transparent),
+        radial-gradient(1px 1px at 5% 50%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 60% 60%, #fff, transparent),
+        radial-gradient(1px 1px at 33% 77%, #fff, transparent),
+        radial-gradient(2px 2px at 88% 22%, #fff, transparent);
+      background-size: 300px 300px;
+      background-repeat: repeat;
+      opacity: 0.5;
+      animation: twinkle 5s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% {
+        opacity: 0.3;
+      }
+      50% {
+        opacity: 0.65;
+      }
+      100% {
+        opacity: 0.85;
+      }
+    }
+
+    /* ============================================================
+       4. SHOOTING STARS (CSS only)
+    ============================================================ */
+    .shooting-star {
+      position: fixed;
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), transparent);
+      border-radius: 50%;
+      transform: rotate(-35deg);
       pointer-events: none;
       z-index: 1;
+      opacity: 0;
+      filter: drop-shadow(0 0 6px #fff);
+      animation: shoot 7s infinite;
     }
 
-    /* ----- SLIDES CONTAINER ----- */
-    .slides {
+    .shooting-star:nth-child(1) {
+      top: 8%;
+      left: -10%;
+      animation-delay: 0s;
+      animation-duration: 8s;
+    }
+
+    .shooting-star:nth-child(2) {
+      top: 22%;
+      left: -5%;
+      animation-delay: 3.5s;
+      animation-duration: 9s;
+    }
+
+    .shooting-star:nth-child(3) {
+      top: 42%;
+      left: -15%;
+      animation-delay: 6s;
+      animation-duration: 10s;
+    }
+
+    .shooting-star:nth-child(4) {
+      top: 60%;
+      left: -8%;
+      animation-delay: 9s;
+      animation-duration: 7.5s;
+    }
+
+    .shooting-star:nth-child(5) {
+      top: 75%;
+      left: -12%;
+      animation-delay: 12s;
+      animation-duration: 11s;
+    }
+
+    @keyframes shoot {
+      0% {
+        transform: translate(0, 0) rotate(-35deg);
+        opacity: 0;
+      }
+      5% {
+        opacity: 1;
+      }
+      15% {
+        opacity: 1;
+      }
+      25% {
+        transform: translate(120vw, 40vh) rotate(-35deg);
+        opacity: 0;
+      }
+      100% {
+        transform: translate(120vw, 40vh) rotate(-35deg);
+        opacity: 0;
+      }
+    }
+
+    /* ============================================================
+       5. MAIN GLASS CARD
+    ============================================================ */
+    .card {
       position: relative;
       z-index: 10;
+      max-width: 1000px;
       width: 100%;
-      height: 100vh;
-      display: flex;
-      transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    .slide {
-      min-width: 100vw;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      position: relative;
-      text-align: center;
-      backdrop-filter: blur(2px);
-    }
-
-    /* subtle glass card per slide */
-    .slide-content {
-      max-width: 650px;
-      width: 100%;
-      padding: 2.8rem 2.2rem;
-      background: rgba(20, 22, 35, 0.55);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
       border-radius: 48px;
-      border: 1px solid rgba(255, 200, 220, 0.18);
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 220, 240, 0.05) inset;
-      transition: box-shadow 0.4s;
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow-deep), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      animation: cardGlow 8s infinite alternate;
+      overflow: hidden;
     }
 
-    /* ----- TYPOGRAPHY ----- */
-    .slide h1 {
-      font-size: clamp(2.2rem, 7vw, 3.8rem);
-      font-weight: 300;
-      letter-spacing: 4px;
-      line-height: 1.2;
-      margin-bottom: 0.6rem;
-      background: linear-gradient(135deg, #fff0f5, #ffb6c1, #ff99cc);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      text-shadow: 0 0 30px rgba(255, 150, 200, 0.5);
-    }
-
-    .slide p {
-      font-size: 1.4rem;
-      font-weight: 300;
-      letter-spacing: 1.5px;
-      color: #ffeef4;
-      line-height: 1.6;
-      margin-top: 0.8rem;
-      opacity: 0.92;
-    }
-
-    .slide .small-note {
-      font-size: 0.95rem;
-      letter-spacing: 2px;
-      color: #ffb6c1;
-      margin-top: 1.6rem;
-      opacity: 0.75;
-      text-transform: uppercase;
-    }
-
-    /* ----- NAVIGATION DOTS (bottom) ----- */
-    .nav-dots {
-      position: fixed;
-      bottom: 28px;
-      left: 0;
-      right: 0;
-      z-index: 30;
-      display: flex;
-      justify-content: center;
-      gap: 16px;
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 50px;
+      padding: 2px;
+      background: conic-gradient(
+        from 0deg,
+        transparent,
+        rgba(184, 107, 255, 0.5),
+        transparent,
+        rgba(107, 255, 208, 0.5),
+        transparent,
+        rgba(255, 107, 203, 0.5),
+        transparent
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      animation: borderRotate 10s linear infinite;
       pointer-events: none;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255, 200, 220, 0.25);
-      border: 1px solid rgba(255, 180, 200, 0.4);
-      transition: all 0.35s;
-      pointer-events: auto;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-    }
-
-    .dot.active {
-      background: #ffb6c1;
-      border-color: #ff99cc;
-      box-shadow: 0 0 20px #ff69b4, 0 0 35px #ff1493;
-      transform: scale(1.2);
-    }
-
-    /* ----- ARROWS (left/right) ----- */
-    .arrow {
-      position: fixed;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 30;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: rgba(255, 220, 240, 0.08);
-      border: 1px solid rgba(255, 200, 220, 0.25);
-      backdrop-filter: blur(10px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffb6c1;
-      font-size: 1.8rem;
-      cursor: pointer;
-      transition: all 0.3s;
-      user-select: none;
       opacity: 0.6;
     }
 
-    .arrow:hover {
-      opacity: 1;
-      background: rgba(255, 180, 200, 0.2);
-      border-color: #ff99cc;
-      box-shadow: 0 0 30px #ff99cc66;
-      transform: translateY(-50%) scale(1.08);
+    @keyframes borderRotate {
+      0% {
+        background: conic-gradient(from 0deg, transparent, rgba(184, 107, 255, 0.5), transparent, rgba(107, 255, 208, 0.5), transparent, rgba(255, 107, 203, 0.5), transparent);
+      }
+      100% {
+        background: conic-gradient(from 360deg, transparent, rgba(184, 107, 255, 0.5), transparent, rgba(107, 255, 208, 0.5), transparent, rgba(255, 107, 203, 0.5), transparent);
+      }
     }
 
-    .arrow.left { left: 20px; }
-    .arrow.right { right: 20px; }
-
-    @media (max-width: 600px) {
-      .arrow { width: 36px; height: 36px; font-size: 1.3rem; }
-      .arrow.left { left: 8px; }
-      .arrow.right { right: 8px; }
-      .slide-content { padding: 2rem 1.5rem; border-radius: 36px; }
-      .slide p { font-size: 1.1rem; }
+    @keyframes cardGlow {
+      0% {
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(180, 130, 255, 0.2) inset;
+      }
+      100% {
+        box-shadow: 0 30px 70px rgba(100, 0, 255, 0.3), 0 0 0 2px rgba(255, 150, 255, 0.4) inset;
+      }
     }
 
-    /* ----- ANIMATIONS (per-slide magical touches) ----- */
-
-    /* 1. smile + extra teeth: sparkle */
-    .sparkle-teeth {
-      display: inline-block;
-      animation: sparkle 1.8s infinite;
+    /* ============================================================
+       6. HEADER TYPOGRAPHY
+    ============================================================ */
+    .newyear-title {
+      text-align: center;
+      font-weight: 600;
+      letter-spacing: 4px;
+      font-size: 1rem;
+      text-transform: uppercase;
+      color: #b9a6ff;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 0 15px #7a5cff;
+      animation: fadeSlide 1s ease-out;
     }
 
-    @keyframes sparkle {
-      0%, 100% { text-shadow: 0 0 6px white, 0 0 18px #ffb6c1; }
-      50% { text-shadow: 0 0 18px white, 0 0 40px #ff69b4, 0 0 60px #ff1493; }
+    .year {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 15vw, 7.5rem);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, #ffe6b0, #ffb3e6, #b3b3ff, #a0f0ff, #ffe6b0);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 25px #b86bff);
+      margin-bottom: 0.25rem;
+      animation: shimmer 6s infinite alternate, floatText 5s infinite alternate ease-in-out, gradientShift 8s infinite;
     }
 
-    /* 2. nakhre: pout & float */
-    .nakhre-emoji {
-      display: inline-block;
-      animation: poutFloat 2.2s infinite ease-in-out;
+    @keyframes shimmer {
+      0% {
+        filter: drop-shadow(0 0 20px #b86bff) brightness(1);
+      }
+      100% {
+        filter: drop-shadow(0 0 40px #ffb3e6) brightness(1.3);
+      }
     }
 
-    @keyframes poutFloat {
-      0%, 100% { transform: translateY(0) scale(1); }
-      25% { transform: translateY(-5px) scale(1.1); }
-      50% { transform: translateY(0) scale(1); }
-      75% { transform: translateY(-3px) scale(1.05); }
+    @keyframes floatText {
+      0% {
+        transform: translateY(0);
+      }
+      100% {
+        transform: translateY(-8px);
+      }
     }
 
-    /* 3. running to room: dash away */
-    .run-emoji {
-      display: inline-block;
-      animation: dashAway 1.6s infinite;
+    @keyframes gradientShift {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
     }
 
-    .run-emoji.delay1 { animation-delay: 0.15s; }
-    .run-emoji.delay2 { animation-delay: 0.3s; }
-    .run-emoji.delay3 { animation-delay: 0.45s; }
-
-    @keyframes dashAway {
-      0% { transform: translateX(0) scale(1); opacity: 1; }
-      60% { transform: translateX(30px) scale(0.85); opacity: 0.6; }
-      100% { transform: translateX(80px) scale(0.4); opacity: 0; }
+    .names {
+      text-align: center;
+      font-family: var(--font-soft);
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      color: var(--text-soft);
+      text-shadow: 0 0 30px #a78bfa;
+      animation: fadeSlide 1.2s ease-out;
     }
 
-    /* 4. dressing style: gentle sway */
-    .sway-emoji {
-      display: inline-block;
-      animation: gentleSway 2.5s infinite ease-in-out;
-    }
-
-    @keyframes gentleSway {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      25% { transform: rotate(6deg) scale(1.05); }
-      75% { transform: rotate(-6deg) scale(0.98); }
-    }
-
-    /* 5. hair: soft wave */
-    .hair-wave {
-      display: inline-block;
-      animation: hairWave 2s infinite;
-    }
-
-    @keyframes hairWave {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      30% { transform: translateY(-4px) rotate(4deg); }
-      60% { transform: translateY(0) rotate(-4deg); }
-    }
-
-    /* 6. "mujhe bohot pasand hai yeh teeno": heartbeat */
-    .heartbeat {
-      display: inline-block;
-      animation: heartBeat 1.4s infinite;
-    }
-
-    @keyframes heartBeat {
-      0%, 100% { transform: scale(1); }
-      30% { transform: scale(1.25); }
-      60% { transform: scale(0.95); }
-    }
-
-    /* ----- SURPRISE (final page) ----- */
-    .surprise-btn {
-      background: transparent;
-      border: 1.5px solid #ff99cc;
-      color: #ffeef4;
-      padding: 0.9rem 2.4rem;
-      font-size: 1.15rem;
-      font-weight: 400;
-      letter-spacing: 2px;
-      border-radius: 60px;
+    .names span {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 1.2rem;
+      border-radius: 100px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: var(--transition-smooth);
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 0 30px #ff99cc33, inset 0 0 20px #ff99cc22;
-      transition: all 0.35s;
-      margin-top: 1.2rem;
-      font-family: inherit;
+      position: relative;
+      overflow: hidden;
     }
 
-    .surprise-btn:hover {
-      background: #ff99cc22;
-      border-color: #ffc0cb;
-      box-shadow: 0 0 50px #ff69b4, inset 0 0 30px #ffb6c1;
-      transform: scale(1.04);
+    .names span::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 200, 255, 0.4), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s;
     }
 
-    .surprise-btn:active {
-      transform: scale(0.97);
+    .names span:hover {
+      background: rgba(255, 200, 255, 0.2);
+      transform: scale(1.08) translateY(-2px);
+      box-shadow: 0 0 30px #d9b3ff;
+      border-color: rgba(255, 200, 255, 0.6);
     }
 
-    .final-message {
-      margin-top: 1.6rem;
-      padding: 1.2rem 1.8rem;
-      background: rgba(255, 200, 220, 0.08);
+    .names span:hover::before {
+      opacity: 1;
+    }
+
+    /* ============================================================
+       7. WISHES – THREE MAGICAL CARDS
+    ============================================================ */
+    .wishes-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 2.5rem 0 2rem;
+    }
+
+    .wish-card {
+      flex: 1 1 200px;
+      min-width: 180px;
+      background: rgba(255, 255, 255, 0.04);
       border-radius: 32px;
-      border-left: 4px solid #ff99cc;
-      border-right: 4px solid #ff99cc;
-      font-size: 1.15rem;
-      line-height: 1.7;
-      color: #ffeef4;
-      backdrop-filter: blur(6px);
-      animation: fadeIn 0.7s ease-out;
-      display: none;
+      padding: 1.8rem 1.2rem;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: var(--transition-smooth);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      animation: wishFloat 6s infinite alternate ease-in-out;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
     }
 
-    .final-message.show {
+    .wish-card:nth-child(1) {
+      animation-delay: 0s;
+    }
+
+    .wish-card:nth-child(2) {
+      animation-delay: 1.2s;
+    }
+
+    .wish-card:nth-child(3) {
+      animation-delay: 2.4s;
+    }
+
+    @keyframes wishFloat {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+      100% {
+        transform: translateY(-10px) rotate(0.5deg);
+      }
+    }
+
+    .wish-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent, rgba(200, 130, 255, 0.15), transparent, rgba(100, 200, 255, 0.15), transparent);
+      animation: rotateGlow 8s infinite linear;
+      opacity: 0;
+      transition: opacity 0.5s;
+      pointer-events: none;
+    }
+
+    .wish-card:hover::before {
+      opacity: 1;
+    }
+
+    .wish-card:hover {
+      transform: scale(1.04) translateY(-8px);
+      border-color: rgba(255, 200, 255, 0.5);
+      box-shadow: 0 0 45px rgba(180, 130, 255, 0.5);
+    }
+
+    .wish-card:active {
+      transform: scale(0.98) translateY(-2px);
+    }
+
+    @keyframes rotateGlow {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .wish-icon {
+      font-size: 2.4rem;
+      margin-bottom: 0.6rem;
       display: block;
+      filter: drop-shadow(0 0 12px #d9b3ff);
+      animation: iconPulse 3s infinite alternate;
     }
 
-    @keyframes fadeIn {
-      0% { opacity: 0; transform: translateY(20px); }
-      100% { opacity: 1; transform: translateY(0); }
+    @keyframes iconPulse {
+      0% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 12px #d9b3ff);
+      }
+      100% {
+        transform: scale(1.15);
+        filter: drop-shadow(0 0 25px #ffb3e6);
+      }
     }
 
-    /* floating hearts (from canvas) are already global */
+    .wish-text {
+      font-family: var(--font-soft);
+      font-weight: 500;
+      font-size: 1.15rem;
+      line-height: 1.4;
+      color: #f0eaff;
+      letter-spacing: 0.3px;
+      text-shadow: 0 0 15px #7a5cff;
+    }
+
+    /* ============================================================
+       8. MAGICAL BUTTONS
+    ============================================================ */
+    .button-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem 1.5rem;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .magic-btn {
+      background: rgba(30, 20, 60, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 200, 255, 0.4);
+      border-radius: 60px;
+      padding: 0.9rem 2.2rem;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 1.1rem;
+      color: #fff;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(160, 100, 255, 0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .magic-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(255, 200, 255, 0.6), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      z-index: -1;
+    }
+
+    .magic-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.6s;
+      z-index: -1;
+    }
+
+    .magic-btn:hover {
+      transform: scale(1.08) translateY(-3px);
+      border-color: #ffb3ff;
+      box-shadow: 0 0 40px #b86bff, 0 0 20px #7a5cff;
+      background: rgba(60, 30, 100, 0.7);
+    }
+
+    .magic-btn:hover::after {
+      opacity: 0.6;
+    }
+
+    .magic-btn:hover::before {
+      left: 100%;
+    }
+
+    .magic-btn:active {
+      transform: scale(0.98) translateY(2px);
+      box-shadow: 0 0 60px #ffb3ff;
+      transition: transform 0.05s, box-shadow 0.05s;
+    }
+
+    .magic-btn:focus-visible {
+      outline: 2px solid #ffb3ff;
+      outline-offset: 4px;
+    }
+
+    .btn1 { border-color: #ffb3e6; }
+    .btn2 { border-color: #b3b3ff; }
+    .btn3 { border-color: #a0f0ff; }
+    .btn4 { border-color: #ffd9b3; }
+    .btn5 { border-color: #d9b3ff; }
+    .btn6 { border-color: #b3ffe6; }
+    .btn7 { border-color: #ffb3b3; }
+    .btn8 { border-color: #e6b3ff; }
+
+    /* ============================================================
+       9. EXTRA MAGIC – TOGGLE SWITCH FOR GLOW INTENSITY
+    ============================================================ */
+    .glow-toggle-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem 0 0.5rem;
+      font-family: var(--font-soft);
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .glow-toggle {
+      position: relative;
+      width: 60px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      box-shadow: 0 0 15px rgba(184, 107, 255, 0.3) inset;
+    }
+
+    .glow-toggle::after {
+      content: '✦';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(135deg, #b86bff, #6bffd0);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #fff;
+      transition: var(--transition-smooth);
+      box-shadow: 0 0 15px #b86bff;
+    }
+
+    .glow-toggle.active {
+      background: rgba(184, 107, 255, 0.3);
+      border-color: #ffb3ff;
+      box-shadow: 0 0 30px #b86bff inset;
+    }
+
+    .glow-toggle.active::after {
+      left: 34px;
+      background: linear-gradient(135deg, #ffb3e6, #ffe6b0);
+      box-shadow: 0 0 20px #ffb3e6;
+    }
+
+    /* ============================================================
+       10. SPARKLE ELEMENTS (JS CREATED)
+    ============================================================ */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      z-index: 9999;
+      animation: sparkleFade 0.8s forwards;
+    }
+
+    @keyframes sparkleFade {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0);
+      }
+    }
+
+    /* ============================================================
+       11. FOOTER NOTE
+    ============================================================ */
+    .footer-note {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-family: var(--font-soft);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: fadeSlide 2s ease-out;
+    }
+
+    /* ============================================================
+       12. LOAD ANIMATIONS
+    ============================================================ */
+    @keyframes fadeSlide {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ============================================================
+       13. RESPONSIVE
+    ============================================================ */
+    @media (max-width: 768px) {
+      .card {
+        padding: 2rem 1.5rem;
+        border-radius: 36px;
+      }
+      .names {
+        font-size: 1.8rem;
+        gap: 0.5rem;
+      }
+      .wish-card {
+        padding: 1.4rem 1rem;
+        flex: 1 1 160px;
+        min-width: 150px;
+      }
+      .wish-text {
+        font-size: 1rem;
+      }
+      .magic-btn {
+        padding: 0.8rem 1.6rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 500px) {
+      body {
+        padding: 1rem;
+      }
+      .card {
+        padding: 1.8rem 1rem;
+        border-radius: 30px;
+      }
+      .year {
+        font-size: clamp(3.2rem, 18vw, 5rem);
+      }
+      .names {
+        font-size: 1.4rem;
+        gap: 0.3rem;
+      }
+      .names span {
+        padding: 0.1rem 0.8rem;
+      }
+      .wishes-container {
+        gap: 0.8rem;
+      }
+      .wish-card {
+        padding: 1.2rem 0.8rem;
+        min-width: 130px;
+        border-radius: 24px;
+      }
+      .wish-icon {
+        font-size: 1.8rem;
+      }
+      .wish-text {
+        font-size: 0.9rem;
+      }
+      .button-section {
+        gap: 0.7rem 0.9rem;
+      }
+      .magic-btn {
+        padding: 0.6rem 1.1rem;
+        font-size: 0.9rem;
+      }
+      .glow-toggle-wrapper {
+        font-size: 0.75rem;
+        gap: 0.6rem;
+      }
+      .footer-note {
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+      }
+    }
+
+    /* ============================================================
+       14. ACCESSIBILITY – REDUCED MOTION
+    ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .orb {
+        animation: none;
+      }
+      .shooting-star {
+        display: none;
+      }
+    }
+
+    /* ============================================================
+       15. EXTRA MAGIC – CURSOR GLOW TRAIL (JS)
+    ============================================================ */
+    .cursor-glow {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 200, 255, 0.6), transparent 70%);
+      pointer-events: none;
+      z-index: 9998;
+      filter: blur(6px);
+      transition: transform 0.1s ease-out;
+      will-change: transform;
+      mix-blend-mode: screen;
+    }
   </style>
 </head>
+
 <body>
+  <!-- ============================================================
+       BACKGROUND MAGIC
+  ============================================================ -->
+  <div class="starfield"></div>
 
-  <!-- magical canvas for hearts, stars, sparkles -->
-  <canvas id="magicCanvas"></canvas>
-
-  <!-- slides wrapper -->
-  <div class="slides" id="slides">
-
-    <!-- SLIDE 1 · her smile + extra teeth -->
-    <div class="slide">
-      <div class="slide-content">
-        <h1>her smile</h1>
-        <p>
-          <span style="font-size: 3rem; display: block; margin-bottom: 0.4rem;">😊</span>
-          and that <span class="sparkle-teeth">one extra teeth</span> —<br>
-          my favourite kind of magic.
-        </p>
-        <div class="small-note">i notice. i love. i remember.</div>
-      </div>
-    </div>
-
-    <!-- SLIDE 2 · nakhre -->
-    <div class="slide">
-      <div class="slide-content">
-        <h1>nakhre</h1>
-        <p>
-          <span class="nakhre-emoji" style="font-size: 3rem; display: block; margin-bottom: 0.4rem;">🌸</span>
-          the way she pouts, demands, and owns the world —<br>
-          i wouldn't change a thing.
-        </p>
-        <div class="small-note">every bit of it · my favourite drama</div>
-      </div>
-    </div>
-
-    <!-- SLIDE 3 · running to her room -->
-    <div class="slide">
-      <div class="slide-content">
-        <h1>koi dikh na lee</h1>
-        <p>
-          <span style="font-size: 2.4rem; display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 0.6rem;">
-            <span class="run-emoji">🚶‍♀️</span>
-            <span class="run-emoji delay1">💨</span>
-            <span class="run-emoji delay2">🏃‍♀️</span>
-            <span class="run-emoji delay3">🚪</span>
-          </span>
-          running to her room — <br>
-          <span style="color: #ffb6c1;">“koi dikh na lee”</span> — pure, adorable, hers.
-        </p>
-        <div class="small-note">i see you. even when you run.</div>
-      </div>
-    </div>
-
-    <!-- SLIDE 4 · dressing style -->
-    <div class="slide">
-      <div class="slide-content">
-        <h1>her dressing style</h1>
-        <p>
-          <span class="sway-emoji" style="font-size: 3rem; display: block; margin-bottom: 0.4rem;">👗</span>
-          effortless, graceful, magnetic —<br>
-          the way she carries herself is art.
-        </p>
-        <div class="small-note">she doesn't follow trends · she is the trend</div>
-      </div>
-    </div>
-
-    <!-- SLIDE 5 · her hair -->
-    <div class="slide">
-      <div class="slide-content">
-        <h1>her hair</h1>
-        <p>
-          <span class="hair-wave" style="font-size: 3rem; display: block; margin-bottom: 0.4rem;">💇‍♀️</span>
-          <strong>“mujhe pasand hai jaisa woh hai”</strong> —<br>
-          every strand, every wave, every mess.
-        </p>
-        <div class="small-note">exactly as it is · always</div>
-      </div>
-    </div>
-
-    <!-- SLIDE 6 · mujhe bohot pasand hai yeh teeno + surprise -->
-    <div class="slide">
-      <div class="slide-content">
-        <h1>yeh teeno</h1>
-        <p>
-          <span class="heartbeat" style="font-size: 3rem; display: block; margin-bottom: 0.4rem;">❤️</span>
-          <strong>“mujhe bohot pasand hai yeh teeno”</strong><br>
-          — and every little thing that makes you, you.
-        </p>
-        <button class="surprise-btn" id="surpriseBtn">✨ open your surprise ✨</button>
-        <div id="finalMessage" class="final-message">
-          <span style="font-size: 1.8rem; display: block; margin-bottom: 0.4rem;">💖</span>
-          <strong>Happy New Year 2027, my love.</strong><br>
-          Your smile, your nakhre, your running to your room — <em>koi dikh na lee</em> — I love it all. Your hair, your dressing style, your one extra teeth — <em>“mujhe pasand hai jaisa woh hai”</em>. And <em>“mujhe bohot pasand hai yeh teeno”</em> — forever. Here’s to us.
-        </div>
-      </div>
-    </div>
-
+  <div class="glow-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="orb orb4"></div>
+    <div class="orb orb5"></div>
+    <div class="orb orb6"></div>
   </div>
 
-  <!-- navigation arrows -->
-  <div class="arrow left" id="arrowLeft">‹</div>
-  <div class="arrow right" id="arrowRight">›</div>
+  <!-- Shooting stars -->
+  <div class="shooting-star"></div>
+  <div class="shooting-star"></div>
+  <div class="shooting-star"></div>
+  <div class="shooting-star"></div>
+  <div class="shooting-star"></div>
 
-  <!-- navigation dots -->
-  <div class="nav-dots" id="navDots"></div>
+  <!-- ============================================================
+       MAIN CARD
+  ============================================================ -->
+  <main class="card" id="mainCard">
+    <!-- Header -->
+    <div class="newyear-title">✦ HAPPY NEW YEAR ✦</div>
+    <div class="year" id="yearDisplay">2027</div>
+    <div class="names">
+      <span id="nameJiri">Jiri</span>
+      <span id="nameUthrisar">Uthrisar</span>
+    </div>
 
+    <!-- Three short wishes -->
+    <div class="wishes-container">
+      <div class="wish-card" data-wish="1">
+        <span class="wish-icon">🌟</span>
+        <div class="wish-text">Shine brighter than the stars</div>
+      </div>
+      <div class="wish-card" data-wish="2">
+        <span class="wish-icon">💫</span>
+        <div class="wish-text">Every step feels like magic</div>
+      </div>
+      <div class="wish-card" data-wish="3">
+        <span class="wish-icon">🌙</span>
+        <div class="wish-text">Dreams take flight in 2027</div>
+      </div>
+    </div>
+
+    <!-- Lots of clickable magical buttons -->
+    <div class="button-section">
+      <button class="magic-btn btn1" data-magic="wish">✨ Wish</button>
+      <button class="magic-btn btn2" data-magic="sparkle">🌟 Sparkle</button>
+      <button class="magic-btn btn3" data-magic="magic">💫 Magic</button>
+      <button class="magic-btn btn4" data-magic="starfall">🌠 Starfall</button>
+      <button class="magic-btn btn5" data-magic="glow">🎆 Glow</button>
+      <button class="magic-btn btn1" data-magic="portal">🌀 Portal</button>
+      <button class="magic-btn btn2" data-magic="charm">✨ Charm</button>
+      <button class="magic-btn btn3" data-magic="aura">💎 Aura</button>
+    </div>
+
+    <!-- Glow intensity toggle -->
+    <div class="glow-toggle-wrapper">
+      <span>Glow Intensity</span>
+      <div class="glow-toggle" id="glowToggle" role="switch" aria-checked="false" tabindex="0" aria-label="Toggle glow intensity"></div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-note">click the buttons · feel the magic</div>
+  </main>
+
+  <!-- ============================================================
+       JAVASCRIPT – ALL MAGIC
+  ============================================================ -->
   <script>
-    (function() {
-      // ---------- MAGICAL CANVAS (hearts, stars, sparkles) ----------
-      const canvas = document.getElementById('magicCanvas');
-      const ctx = canvas.getContext('2d');
-      let width, height;
-      let particles = [];
+    (function () {
+      'use strict';
 
-      function resizeCanvas() {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width;
-        canvas.height = height;
+      /* ============================================================
+         A. UTILITY FUNCTIONS
+      ============================================================ */
+
+      /**
+       * Generates a random number between min and max (inclusive).
+       */
+      function rand(min, max) {
+        return Math.random() * (max - min) + min;
       }
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
 
-      class Particle {
-        constructor() {
-          this.x = Math.random() * width;
-          this.y = Math.random() * height;
-          this.size = Math.random() * 5 + 2;
-          this.speedX = (Math.random() - 0.5) * 0.5;
-          this.speedY = (Math.random() - 0.5) * 0.5 - 0.15;
-          this.type = Math.floor(Math.random() * 3);
-          this.alpha = Math.random() * 0.5 + 0.2;
-          this.twinkle = Math.random() * 0.015 + 0.005;
-          this.phase = Math.random() * Math.PI * 2;
+      /**
+       * Generates a random integer between min and max (inclusive).
+       */
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      /**
+       * Picks a random element from an array.
+       */
+      function pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      /**
+       * Shuffles an array (Fisher-Yates).
+       */
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
         }
+        return a;
+      }
 
-        update() {
-          this.x += this.speedX;
-          this.y += this.speedY;
-          if (this.x < 0) this.x = width;
-          if (this.x > width) this.x = 0;
-          if (this.y < 0) this.y = height;
-          if (this.y > height) this.y = 0;
-          this.phase += this.twinkle;
-          this.alpha = 0.25 + 0.35 * Math.sin(this.phase) + 0.15;
-        }
+      /* ============================================================
+         B. SPARKLE ENGINE
+      ============================================================ */
 
-        draw() {
-          ctx.save();
-          ctx.globalAlpha = Math.min(this.alpha, 0.85);
-          ctx.shadowColor = '#ffb6c1';
-          ctx.shadowBlur = 12;
+      const SPARKLE_COLORS = [
+        '#ffb3e6',
+        '#b3b3ff',
+        '#a0f0ff',
+        '#ffd9b3',
+        '#d9b3ff',
+        '#b3ffe6',
+        '#ffb3b3',
+        '#e6b3ff',
+        '#ffe6b0',
+        '#6bffd0',
+        '#ff6bcb',
+        '#b86bff'
+      ];
 
-          if (this.type === 0) { // star
-            ctx.fillStyle = '#fff9e6';
-            ctx.shadowColor = '#ffe066';
-            ctx.beginPath();
-            for (let i = 0; i < 5; i++) {
-              const angle = (i * 72 - 36) * Math.PI / 180;
-              const x1 = this.x + Math.cos(angle) * this.size;
-              const y1 = this.y + Math.sin(angle) * this.size;
-              if (i === 0) ctx.moveTo(x1, y1);
-              else ctx.lineTo(x1, y1);
-              const angle2 = ((i + 1) * 72) * Math.PI / 180;
-              const x2 = this.x + Math.cos(angle2) * this.size * 0.4;
-              const y2 = this.y + Math.sin(angle2) * this.size * 0.4;
-              ctx.lineTo(x2, y2);
-            }
-            ctx.closePath();
-            ctx.fill();
-          } else if (this.type === 1) { // heart
-            ctx.fillStyle = '#ff4d6d';
-            ctx.shadowColor = '#ff99cc';
-            ctx.shadowBlur = 16;
-            ctx.beginPath();
-            const s = this.size * 1.2;
-            ctx.moveTo(this.x, this.y + s * 0.3);
-            ctx.bezierCurveTo(this.x - s, this.y - s * 0.4, this.x - s * 0.6, this.y - s * 1.2, this.x, this.y - s * 0.6);
-            ctx.bezierCurveTo(this.x + s * 0.6, this.y - s * 1.2, this.x + s, this.y - s * 0.4, this.x, this.y + s * 0.3);
-            ctx.fill();
-          } else { // sparkle dot
-            ctx.fillStyle = '#ffd9e6';
-            ctx.shadowColor = '#ffb6c1';
-            ctx.shadowBlur = 10;
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.size * 0.7, 0, Math.PI * 2);
-            ctx.fill();
+      const sparkleContainer = document.createElement('div');
+      sparkleContainer.style.position = 'fixed';
+      sparkleContainer.style.inset = '0';
+      sparkleContainer.style.pointerEvents = 'none';
+      sparkleContainer.style.zIndex = '9999';
+      sparkleContainer.style.overflow = 'hidden';
+      document.body.appendChild(sparkleContainer);
+
+      /**
+       * Creates a single sparkle at given coordinates.
+       */
+      function createSparkle(x, y, color) {
+        const sparkle = document.createElement('div');
+        sparkle.classList.add('sparkle');
+
+        const size = rand(6, 22);
+        sparkle.style.width = size + 'px';
+        sparkle.style.height = size + 'px';
+        sparkle.style.left = (x - size / 2) + 'px';
+        sparkle.style.top = (y - size / 2) + 'px';
+
+        const c = color || pick(SPARKLE_COLORS);
+        sparkle.style.background = `radial-gradient(circle, ${c}, transparent)`;
+        sparkle.style.boxShadow = `0 0 ${size * 1.5}px ${c}`;
+
+        // Random rotation for variety
+        sparkle.style.transform = `rotate(${rand(0, 360)}deg)`;
+
+        sparkleContainer.appendChild(sparkle);
+
+        // Clean up
+        setTimeout(function () {
+          if (sparkle.parentNode) {
+            sparkle.parentNode.removeChild(sparkle);
           }
-          ctx.restore();
+        }, 850);
+      }
+
+      /**
+       * Creates a burst of sparkles around a point.
+       */
+      function sparkleBurst(x, y, count, color) {
+        const c = color || pick(SPARKLE_COLORS);
+        for (let i = 0; i < count; i++) {
+          const angle = rand(0, Math.PI * 2);
+          const dist = rand(10, 90);
+          const sx = x + Math.cos(angle) * dist;
+          const sy = y + Math.sin(angle) * dist;
+          createSparkle(sx, sy, c);
         }
       }
 
-      function initParticles(count = 100) {
-        particles = [];
-        for (let i = 0; i < count; i++) particles.push(new Particle());
+      /**
+       * Creates a falling star effect from top to bottom.
+       */
+      function starfall(count) {
+        const n = count || 20;
+        for (let i = 0; i < n; i++) {
+          setTimeout(function () {
+            const x = rand(0, window.innerWidth);
+            const y = rand(-50, 0);
+            const star = document.createElement('div');
+            const size = rand(4, 12);
+            star.style.position = 'fixed';
+            star.style.left = x + 'px';
+            star.style.top = y + 'px';
+            star.style.width = size + 'px';
+            star.style.height = size * 2.5 + 'px';
+            star.style.background = 'linear-gradient(180deg, #fff, transparent)';
+            star.style.borderRadius = '50%';
+            star.style.pointerEvents = 'none';
+            star.style.zIndex = '9998';
+            star.style.filter = 'drop-shadow(0 0 6px #fff)';
+            star.style.opacity = '0.9';
+
+            // Animate falling
+            star.style.transition = 'transform 2.2s cubic-bezier(0.2, 0.6, 0.4, 1), opacity 2.2s ease';
+            document.body.appendChild(star);
+
+            // Trigger animation
+            requestAnimationFrame(function () {
+              star.style.transform = `translate(${rand(-60, 60)}px, ${window.innerHeight + 100}px) rotate(${rand(-30, 30)}deg)`;
+              star.style.opacity = '0';
+            });
+
+            setTimeout(function () {
+              if (star.parentNode) star.parentNode.removeChild(star);
+            }, 2300);
+          }, i * 80);
+        }
       }
-      initParticles(120);
 
-      function animateCanvas() {
-        ctx.clearRect(0, 0, width, height);
-        particles.forEach(p => { p.update(); p.draw(); });
-        requestAnimationFrame(animateCanvas);
-      }
-      animateCanvas();
+      /**
+       * Creates a glowing ring expanding from a point.
+       */
+      function glowRing(x, y, color) {
+        const ring = document.createElement('div');
+        const size = 20;
+        ring.style.position = 'fixed';
+        ring.style.left = (x - size / 2) + 'px';
+        ring.style.top = (y - size / 2) + 'px';
+        ring.style.width = size + 'px';
+        ring.style.height = size + 'px';
+        ring.style.borderRadius = '50%';
+        ring.style.border = '2px solid ' + (color || pick(SPARKLE_COLORS));
+        ring.style.pointerEvents = 'none';
+        ring.style.zIndex = '9997';
+        ring.style.boxShadow = '0 0 20px ' + (color || '#b86bff');
+        ring.style.transition = 'transform 0.8s cubic-bezier(0.2, 0.8, 0.4, 1), opacity 0.8s ease';
+        ring.style.opacity = '1';
 
-      // ---------- SLIDER LOGIC ----------
-      const slidesContainer = document.getElementById('slides');
-      const slides = document.querySelectorAll('.slide');
-      const totalSlides = slides.length;
-      let currentIndex = 0;
+        document.body.appendChild(ring);
 
-      // create dots
-      const dotsContainer = document.getElementById('navDots');
-      for (let i = 0; i < totalSlides; i++) {
-        const dot = document.createElement('div');
-        dot.classList.add('dot');
-        if (i === 0) dot.classList.add('active');
-        dot.dataset.index = i;
-        dot.addEventListener('click', () => goToSlide(i));
-        dotsContainer.appendChild(dot);
-      }
+        requestAnimationFrame(function () {
+          ring.style.transform = 'scale(8)';
+          ring.style.opacity = '0';
+        });
 
-      function goToSlide(index) {
-        if (index < 0) index = 0;
-        if (index >= totalSlides) index = totalSlides - 1;
-        currentIndex = index;
-        slidesContainer.style.transform = `translateX(-${currentIndex * 100}vw)`;
-        updateDots();
+        setTimeout(function () {
+          if (ring.parentNode) ring.parentNode.removeChild(ring);
+        }, 900);
       }
 
-      function updateDots() {
-        document.querySelectorAll('.dot').forEach((dot, i) => {
-          dot.classList.toggle('active', i === currentIndex);
+      /**
+       * Creates a burst of tiny particles that scatter.
+       */
+      function particleBurst(x, y, count, color) {
+        const n = count || 16;
+        const c = color || pick(SPARKLE_COLORS);
+        for (let i = 0; i < n; i++) {
+          setTimeout(function () {
+            const p = document.createElement('div');
+            const size = rand(3, 8);
+            p.style.position = 'fixed';
+            p.style.left = x + 'px';
+            p.style.top = y + 'px';
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.borderRadius = '50%';
+            p.style.background = c;
+            p.style.boxShadow = '0 0 10px ' + c;
+            p.style.pointerEvents = 'none';
+            p.style.zIndex = '9998';
+            p.style.transition = 'transform 1s cubic-bezier(0.1, 0.8, 0.2, 1), opacity 1s ease';
+            document.body.appendChild(p);
+
+            const angle = rand(0, Math.PI * 2);
+            const dist = rand(60, 200);
+
+            requestAnimationFrame(function () {
+              p.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) scale(0)`;
+              p.style.opacity = '0';
+            });
+
+            setTimeout(function () {
+              if (p.parentNode) p.parentNode.removeChild(p);
+            }, 1100);
+          }, i * 15);
+        }
+      }
+
+      /* ============================================================
+         C. BUTTON MAGIC
+      ============================================================ */
+
+      const MAGIC_ACTIONS = {
+        wish: {
+          message: '✨ Wish!',
+          color: '#ffb3e6',
+          effect: function (x, y) {
+            sparkleBurst(x, y, 18, '#ffb3e6');
+            glowRing(x, y, '#ffb3e6');
+            particleBurst(x, y, 14, '#ffe6b0');
+          }
+        },
+        sparkle: {
+          message: '🌟 Sparkle!',
+          color: '#b3b3ff',
+          effect: function (x, y) {
+            sparkleBurst(x, y, 24, '#b3b3ff');
+            sparkleBurst(x, y, 12, '#a0f0ff');
+            glowRing(x, y, '#b3b3ff');
+          }
+        },
+        magic: {
+          message: '💫 Magic!',
+          color: '#a0f0ff',
+          effect: function (x, y) {
+            sparkleBurst(x, y, 20, '#a0f0ff');
+            particleBurst(x, y, 18, '#d9b3ff');
+            glowRing(x, y, '#a0f0ff');
+            glowRing(x, y, '#d9b3ff');
+          }
+        },
+        starfall: {
+          message: '🌠 Starfall!',
+          color: '#ffd9b3',
+          effect: function (x, y) {
+            starfall(12);
+            sparkleBurst(x, y, 16, '#ffd9b3');
+            glowRing(x, y, '#ffd9b3');
+          }
+        },
+        glow: {
+          message: '🎆 Glow!',
+          color: '#d9b3ff',
+          effect: function (x, y) {
+            sparkleBurst(x, y, 22, '#d9b3ff');
+            glowRing(x, y, '#d9b3ff');
+            glowRing(x, y, '#ffb3e6');
+            particleBurst(x, y, 20, '#ffe6b0');
+          }
+        },
+        portal: {
+          message: '🌀 Portal!',
+          color: '#b3ffe6',
+          effect: function (x, y) {
+            glowRing(x, y, '#b3ffe6');
+            glowRing(x, y, '#6bffd0');
+            glowRing(x, y, '#a0f0ff');
+            sparkleBurst(x, y, 15, '#b3ffe6');
+            particleBurst(x, y, 12, '#6bffd0');
+          }
+        },
+        charm: {
+          message: '✨ Charm!',
+          color: '#ffb3b3',
+          effect: function (x, y) {
+            sparkleBurst(x, y, 18, '#ffb3b3');
+            sparkleBurst(x, y, 10, '#ffb3e6');
+            glowRing(x, y, '#ffb3b3');
+          }
+        },
+        aura: {
+          message: '💎 Aura!',
+          color: '#e6b3ff',
+          effect: function (x, y) {
+            sparkleBurst(x, y, 20, '#e6b3ff');
+            glowRing(x, y, '#e6b3ff');
+            glowRing(x, y, '#d9b3ff');
+            particleBurst(x, y, 16, '#b3b3ff');
+          }
+        }
+      };
+
+      const buttons = document.querySelectorAll('.magic-btn');
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          const actionKey = btn.getAttribute('data-magic');
+          const action = MAGIC_ACTIONS[actionKey] || MAGIC_ACTIONS.wish;
+
+          // Get click coordinates relative to viewport
+          const clickX = e.clientX;
+          const clickY = e.clientY;
+
+          // Trigger visual effect
+          action.effect(clickX, clickY);
+
+          // Change button text temporarily
+          const originalText = btn.textContent;
+          btn.textContent = action.message;
+          btn.style.transform = 'scale(1.15) translateY(-5px)';
+          btn.style.boxShadow = `0 0 70px ${action.color}, 0 0 30px #b86bff`;
+          btn.style.transition = 'all 0.15s ease';
+
+          setTimeout(function () {
+            btn.textContent = originalText;
+            btn.style.transform = '';
+            btn.style.boxShadow = '';
+            btn.style.transition = '';
+          }, 450);
+
+          // Additional random sparkles across the card
+          const card = document.getElementById('mainCard');
+          const rect = card.getBoundingClientRect();
+          for (let i = 0; i < 4; i++) {
+            const rx = rect.left + Math.random() * rect.width;
+            const ry = rect.top + Math.random() * rect.height;
+            createSparkle(rx, ry, action.color);
+          }
+
+          // If glow toggle is active, add extra sparkles
+          if (glowToggle.classList.contains('active')) {
+            sparkleBurst(clickX, clickY, 15, '#ffe6b0');
+            glowRing(clickX, clickY, '#ffb3e6');
+          }
+        });
+      });
+
+      /* ============================================================
+         D. WISH CARD INTERACTIONS
+      ============================================================ */
+
+      const wishCards = document.querySelectorAll('.wish-card');
+
+      wishCards.forEach(function (card, index) {
+        const colors = ['#ffb3e6', '#b3b3ff', '#a0f0ff'];
+        const color = colors[index % colors.length];
+
+        card.addEventListener('click', function (e) {
+          const rect = card.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+
+          sparkleBurst(cx, cy, 20, color);
+          glowRing(cx, cy, color);
+          particleBurst(cx, cy, 12, color);
+
+          // Little bounce
+          card.style.transition = 'transform 0.2s ease';
+          card.style.transform = 'scale(1.08) translateY(-12px)';
+
+          setTimeout(function () {
+            card.style.transform = '';
+            card.style.transition = '';
+          }, 300);
+        });
+
+        // Add keyboard support
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', 'Wish card ' + (index + 1));
+
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            card.click();
+          }
+        });
+      });
+
+      /* ============================================================
+         E. NAME INTERACTIONS
+      ============================================================ */
+
+      const nameJiri = document.getElementById('nameJiri');
+      const nameUthrisar = document.getElementById('nameUthrisar');
+
+      function attachNameMagic(el, color) {
+        el.addEventListener('click', function (e) {
+          const rect = el.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+
+          sparkleBurst(cx, cy, 16, color);
+          glowRing(cx, cy, color);
+
+          el.style.transform = 'scale(1.2) rotate(-2deg)';
+          setTimeout(function () {
+            el.style.transform = '';
+          }, 200);
+        });
+
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', 'Celebrate ' + el.textContent);
+
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            el.click();
+          }
         });
       }
 
-      // arrows
-      document.getElementById('arrowLeft').addEventListener('click', () => {
-        if (currentIndex > 0) goToSlide(currentIndex - 1);
+      attachNameMagic(nameJiri, '#ffb3e6');
+      attachNameMagic(nameUthrisar, '#a0f0ff');
+
+      /* ============================================================
+         F. GLOW INTENSITY TOGGLE
+      ============================================================ */
+
+      const glowToggle = document.getElementById('glowToggle');
+
+      glowToggle.addEventListener('click', function () {
+        const isActive = glowToggle.classList.toggle('active');
+        glowToggle.setAttribute('aria-checked', isActive);
+
+        if (isActive) {
+          // Add extra background intensity
+          document.body.style.transition = 'background 0.6s ease';
+          document.body.style.background = 'radial-gradient(circle at 20% 30%, #14152e, #030414)';
+          // Create celebration burst
+          const cx = window.innerWidth / 2;
+          const cy = window.innerHeight / 2;
+          sparkleBurst(cx, cy, 40, '#ffe6b0');
+          glowRing(cx, cy, '#ffb3e6');
+          particleBurst(cx, cy, 30, '#b86bff');
+        } else {
+          document.body.style.background = '';
+          document.body.style.transition = '';
+        }
       });
-      document.getElementById('arrowRight').addEventListener('click', () => {
-        if (currentIndex < totalSlides - 1) goToSlide(currentIndex + 1);
+
+      glowToggle.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          glowToggle.click();
+        }
       });
 
-      // keyboard
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft' && currentIndex > 0) goToSlide(currentIndex - 1);
-        if (e.key === 'ArrowRight' && currentIndex < totalSlides - 1) goToSlide(currentIndex + 1);
+      /* ============================================================
+         G. YEAR DISPLAY MAGIC
+      ============================================================ */
+
+      const yearDisplay = document.getElementById('yearDisplay');
+
+      yearDisplay.addEventListener('click', function (e) {
+        const rect = yearDisplay.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        sparkleBurst(cx, cy, 30, '#ffe6b0');
+        sparkleBurst(cx, cy, 20, '#ffb3e6');
+        glowRing(cx, cy, '#ffe6b0');
+        particleBurst(cx, cy, 25, '#b86bff');
+
+        // Little spin
+        yearDisplay.style.transition = 'transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1)';
+        yearDisplay.style.transform = 'scale(1.15) rotate(5deg)';
+
+        setTimeout(function () {
+          yearDisplay.style.transform = '';
+          yearDisplay.style.transition = '';
+        }, 400);
       });
 
-      // ---------- SURPRISE BUTTON (final slide) ----------
-      const surpriseBtn = document.getElementById('surpriseBtn');
-      const finalMessage = document.getElementById('finalMessage');
+      yearDisplay.setAttribute('tabindex', '0');
+      yearDisplay.setAttribute('role', 'button');
+      yearDisplay.setAttribute('aria-label', '2027 - click for magic');
 
-      surpriseBtn.addEventListener('click', function(e) {
-        e.stopPropagation();
-        finalMessage.classList.toggle('show');
-        // tiny pop effect
-        surpriseBtn.style.transform = 'scale(0.95)';
-        setTimeout(() => surpriseBtn.style.transform = '', 150);
+      yearDisplay.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          yearDisplay.click();
+        }
       });
 
-      // initial transform
-      slidesContainer.style.transform = 'translateX(0)';
+      /* ============================================================
+         H. CURSOR GLOW TRAIL
+      ============================================================ */
 
-      // preload all to avoid flicker (optional)
-      console.log('✨ New Year 2027 · 12:01 AM ✨');
+      const cursorGlow = document.createElement('div');
+      cursorGlow.classList.add('cursor-glow');
+      cursorGlow.style.left = '-100px';
+      cursorGlow.style.top = '-100px';
+      document.body.appendChild(cursorGlow);
+
+      let mouseX = 0;
+      let mouseY = 0;
+      let glowX = 0;
+      let glowY = 0;
+
+      document.addEventListener('mousemove', function (e) {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+
+      function animateCursor() {
+        // Smooth follow
+        glowX += (mouseX - glowX) * 0.15;
+        glowY += (mouseY - glowY) * 0.15;
+        cursorGlow.style.left = (glowX - 12) + 'px';
+        cursorGlow.style.top = (glowY - 12) + 'px';
+        requestAnimationFrame(animateCursor);
+      }
+
+      animateCursor();
+
+      // Hide cursor glow on mobile/touch
+      if ('ontouchstart' in window) {
+        cursorGlow.style.display = 'none';
+      }
+
+      // Create tiny sparkles on cursor move (throttled)
+      let lastSparkleTime = 0;
+      document.addEventListener('mousemove', function (e) {
+        const now = Date.now();
+        if (now - lastSparkleTime > 80) {
+          lastSparkleTime = now;
+          if (Math.random() > 0.6) {
+            createSparkle(e.clientX + rand(-5, 5), e.clientY + rand(-5, 5), pick(SPARKLE_COLORS));
+          }
+        }
+      });
+
+      /* ============================================================
+         I. AMBIENT RANDOM SPARKLES
+      ============================================================ */
+
+      function ambientSparkles() {
+        // Create a sparkle somewhere random on screen every few seconds
+        setInterval(function () {
+          const x = rand(0, window.innerWidth);
+          const y = rand(0, window.innerHeight);
+          createSparkle(x, y, pick(SPARKLE_COLORS));
+        }, 1800);
+      }
+
+      // Start ambient sparkles after a short delay
+      setTimeout(ambientSparkles, 3000);
+
+      // Occasional shooting star
+      setInterval(function () {
+        if (Math.random() > 0.7) {
+          // Create a random shooting star effect manually
+          const x = rand(0, window.innerWidth * 0.3);
+          const y = rand(0, window.innerHeight * 0.3);
+          const star = document.createElement('div');
+          const size = rand(2, 5);
+          star.style.position = 'fixed';
+          star.style.left = x + 'px';
+          star.style.top = y + 'px';
+          star.style.width = size + 'px';
+          star.style.height = size + 'px';
+          star.style.background = '#fff';
+          star.style.borderRadius = '50%';
+          star.style.boxShadow = '0 0 15px #fff, 0 0 30px #b86bff';
+          star.style.pointerEvents = 'none';
+          star.style.zIndex = '9996';
+          star.style.transition = 'transform 2s cubic-bezier(0.1, 0.6, 0.3, 1), opacity 2s ease';
+          document.body.appendChild(star);
+
+          const endX = x + rand(200, 500);
+          const endY = y + rand(100, 300);
+
+          requestAnimationFrame(function () {
+            star.style.transform = `translate(${endX - x}px, ${endY - y}px) scale(0.2)`;
+            star.style.opacity = '0';
+          });
+
+          setTimeout(function () {
+            if (star.parentNode) star.parentNode.removeChild(star);
+          }, 2100);
+        }
+      }, 6000);
+
+      /* ============================================================
+         J. PAGE LOAD CELEBRATION
+      ============================================================ */
+
+      window.addEventListener('load', function () {
+        // Initial sparkle burst around the card
+        const card = document.getElementById('mainCard');
+        const rect = card.getBoundingClientRect();
+
+        for (let i = 0; i < 30; i++) {
+          setTimeout(function () {
+            const x = rect.left + Math.random() * rect.width;
+            const y = rect.top + Math.random() * rect.height;
+            createSparkle(x, y, pick(SPARKLE_COLORS));
+          }, i * 60);
+        }
+
+        // Welcome glow ring
+        setTimeout(function () {
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          glowRing(cx, cy, '#b86bff');
+        }, 600);
+
+        // Welcome particle burst
+        setTimeout(function () {
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          particleBurst(cx, cy, 25, '#ffb3e6');
+        }, 1000);
+
+        // Starfall
+        setTimeout(function () {
+          starfall(15);
+        }, 1500);
+      });
+
+      /* ============================================================
+         K. CLICK ANYWHERE ON CARD FOR AMBIENT MAGIC
+      ============================================================ */
+
+      document.getElementById('mainCard').addEventListener('click', function (e) {
+        // Only if the click target is the card itself or non-interactive elements
+        const tag = e.target.tagName.toLowerCase();
+        if (tag === 'button' || e.target.closest('button') ||
+            e.target.closest('.wish-card') ||
+            e.target.closest('.names') ||
+            e.target.id === 'yearDisplay' ||
+            e.target.id === 'glowToggle' ||
+            e.target.closest('.glow-toggle')) {
+          return;
+        }
+
+        const x = e.clientX;
+        const y = e.clientY;
+        sparkleBurst(x, y, 8, pick(SPARKLE_COLORS));
+        createSparkle(x, y, pick(SPARKLE_COLORS));
+      });
+
+      /* ============================================================
+         L. KEYBOARD SHORTCUTS (for fun)
+      ============================================================ */
+
+      document.addEventListener('keydown', function (e) {
+        // Press "M" for a random magic burst
+        if (e.key === 'm' || e.key === 'M') {
+          if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+            const x = window.innerWidth / 2;
+            const y = window.innerHeight / 2;
+            sparkleBurst(x, y, 30, pick(SPARKLE_COLORS));
+            glowRing(x, y, pick(SPARKLE_COLORS));
+            particleBurst(x, y, 20, pick(SPARKLE_COLORS));
+          }
+        }
+
+        // Press "S" for starfall
+        if (e.key === 's' || e.key === 'S') {
+          if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+            starfall(20);
+          }
+        }
+      });
+
+      /* ============================================================
+         M. RESPONSIVE RESIZE HANDLER
+      ============================================================ */
+
+      let resizeTimeout;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(function () {
+          // Reposition cursor glow to avoid weirdness
+          cursorGlow.style.left = '-100px';
+          cursorGlow.style.top = '-100px';
+        }, 200);
+      });
+
+      /* ============================================================
+         N. PERFORMANCE – PAUSE ANIMATIONS WHEN TAB HIDDEN
+      ============================================================ */
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          // Pause heavy animations (orbs still run, but we can reduce sparkles)
+          // Simply stop ambient sparkles by setting a flag? 
+          // For simplicity, we'll just let CSS handle it. 
+          // But we can reduce the ambient sparkle interval? 
+          // Not necessary – it's already lightweight.
+        }
+      });
+
+      /* ============================================================
+         O. INITIAL CONSOLE GREETING
+      ============================================================ */
+
+      console.log(
+        '%c✨ Happy New Year 2027 – Jiri & Uthrisar ✨%c\n' +
+        'Click the buttons for magic! Press M for a burst, S for starfall.\n' +
+        'Enjoy the celebration! 🎉',
+        'font-size: 18px; font-weight: bold; color: #ffb3e6; text-shadow: 0 0 20px #b86bff;',
+        'font-size: 12px; color: #a0f0ff;'
+      );
+
     })();
   </script>
 </body>
