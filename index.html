@@ -3,1377 +3,476 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NE India · GenZ Travel Guide</title>
+  <title>✨ New Year 2027 · For Her ✨</title>
   <style>
-    /* ============================================================
-       GLOBAL RESET & FONTS
-       ============================================================ */
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap');
-
-    :root {
-      --bg-primary: #0a0a0f;
-      --bg-secondary: #12121a;
-      --bg-card: #1a1a25;
-      --accent-pink: #ff4d8d;
-      --accent-purple: #a855f7;
-      --accent-cyan: #22d3ee;
-      --accent-lime: #a3e635;
-      --text-primary: #f5f5f7;
-      --text-secondary: #a1a1aa;
-      --text-muted: #71717a;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --gradient-main: linear-gradient(135deg, #ff4d8d 0%, #a855f7 50%, #22d3ee 100%);
-      --gradient-warm: linear-gradient(135deg, #ff4d8d 0%, #fb923c 100%);
-      --gradient-cool: linear-gradient(135deg, #22d3ee 0%, #a855f7 100%);
-      --shadow-glow: 0 0 40px rgba(255, 77, 141, 0.3);
-      --radius-sm: 12px;
-      --radius-md: 20px;
-      --radius-lg: 28px;
-      --radius-xl: 36px;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-    }
-
     body {
-      font-family: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      overflow-x: hidden;
-      line-height: 1.5;
-    }
-
-    /* ============================================================
-       SCROLLBAR
-       ============================================================ */
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: var(--bg-primary);
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: var(--accent-pink);
-      border-radius: 3px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--accent-purple);
-    }
-
-    /* ============================================================
-       PAGE CONTAINER — 20 pages, each full viewport
-       ============================================================ */
-    .page {
+      background: radial-gradient(circle at 20% 30%, #0a0f1e, #03050b);
       min-height: 100vh;
-      position: relative;
       display: flex;
-      flex-direction: column;
       justify-content: center;
-      padding: 4rem 5vw;
-      overflow: hidden;
-      scroll-snap-align: start;
+      align-items: center;
+      font-family: 'Segoe UI', 'Quicksand', system-ui, sans-serif;
+      overflow-x: hidden;
+      position: relative;
     }
 
-    .page:nth-child(odd) {
-      background: var(--bg-primary);
-    }
-
-    .page:nth-child(even) {
-      background: var(--bg-secondary);
-    }
-
-    /* ============================================================
-       DECORATIVE BACKGROUND ELEMENTS
-       ============================================================ */
-    .bg-glow {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(120px);
-      opacity: 0.25;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .bg-glow-1 {
-      width: 500px;
-      height: 500px;
-      background: var(--accent-pink);
-      top: -150px;
-      right: -150px;
-    }
-
-    .bg-glow-2 {
-      width: 400px;
-      height: 400px;
-      background: var(--accent-purple);
-      bottom: -100px;
-      left: -100px;
-    }
-
-    .bg-glow-3 {
-      width: 350px;
-      height: 350px;
-      background: var(--accent-cyan);
-      top: 50%;
-      left: 60%;
-    }
-
-    .bg-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* ============================================================
-       HEADER / NAVIGATION
-       ============================================================ */
-    .site-header {
+    /* magical canvas for stars, hearts, sparkles */
+    #magicCanvas {
       position: fixed;
       top: 0;
       left: 0;
-      right: 0;
-      z-index: 1000;
-      padding: 1.2rem 5vw;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      backdrop-filter: blur(20px);
-      background: rgba(10, 10, 15, 0.7);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .logo {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 1.4rem;
-      background: var(--gradient-main);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      letter-spacing: -0.02em;
-    }
-
-    .page-counter {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .page-counter .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-pink);
-      animation: pulseDot 2s infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.8); }
-    }
-
-    /* ============================================================
-       TYPOGRAPHY
-       ============================================================ */
-    .page-label {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent-pink);
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .page-label::before {
-      content: '';
-      width: 30px;
-      height: 2px;
-      background: var(--accent-pink);
-    }
-
-    .page-title {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2.5rem, 6vw, 5rem);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.5rem;
-      max-width: 900px;
-    }
-
-    .page-title .highlight {
-      background: var(--gradient-main);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .page-subtitle {
-      font-size: clamp(1rem, 1.5vw, 1.25rem);
-      color: var(--text-secondary);
-      max-width: 650px;
-      line-height: 1.7;
-      margin-bottom: 2.5rem;
-    }
-
-    /* ============================================================
-       IMAGE GRID / COLLAGE
-       ============================================================ */
-    .image-collage {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      grid-template-rows: repeat(2, 1fr);
-      gap: 1rem;
-      margin: 2rem 0;
-      position: relative;
-      z-index: 1;
-    }
-
-    .collage-img {
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      position: relative;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
-    }
-
-    .collage-img:hover {
-      transform: scale(1.03) rotate(-0.5deg);
-      box-shadow: var(--shadow-glow);
-      z-index: 5;
-    }
-
-    .collage-img img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.6s ease;
-    }
-
-    .collage-img:hover img {
-      transform: scale(1.08);
-    }
-
-    .collage-img .img-caption {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 0.75rem 1rem;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.3s ease;
-    }
-
-    .collage-img:hover .img-caption {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Grid spans */
-    .span-4 { grid-column: span 4; }
-    .span-6 { grid-column: span 6; }
-    .span-8 { grid-column: span 8; }
-    .span-12 { grid-column: span 12; }
-
-    .row-2 { grid-row: span 2; }
-
-    /* ============================================================
-       INFO CARDS
-       ============================================================ */
-    .info-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.25rem;
-      margin-top: 2rem;
-      position: relative;
+      pointer-events: none;
       z-index: 1;
     }
 
-    .info-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 1.5rem;
-      transition: all 0.3s ease;
-      backdrop-filter: blur(10px);
+    .card {
+      position: relative;
+      z-index: 10;
+      max-width: 800px;
+      width: 90%;
+      margin: 2rem auto;
+      padding: 2rem 1.8rem;
+      background: rgba(10, 15, 30, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 60px 60px 40px 40px;
+      border: 1px solid rgba(255, 220, 240, 0.25);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 0 2px rgba(255, 200, 220, 0.1), 0 0 40px #ff99cc33;
+      text-align: center;
+      color: #fff5f9;
+      animation: floatGlow 6s infinite alternate ease-in-out;
     }
 
-    .info-card:hover {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 77, 141, 0.3);
-      transform: translateY(-4px);
+    @keyframes floatGlow {
+      0% { box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 0 2px rgba(255,200,220,0.1), 0 0 30px #ffb6c1; }
+      100% { box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 0 2px rgba(255,200,220,0.3), 0 0 60px #ff99cc, 0 0 90px #ffc0cb; }
     }
 
-    .info-card .card-icon {
-      font-size: 1.5rem;
-      margin-bottom: 0.75rem;
+    h1 {
+      font-size: clamp(2.2rem, 8vw, 3.4rem);
+      font-weight: 400;
+      letter-spacing: 6px;
+      text-shadow: 0 0 20px #ffb6c1, 0 0 40px #ff69b4, 0 0 80px #ff1493;
+      margin-bottom: 0.6rem;
+      animation: shimmer 3s infinite;
     }
 
-    .info-card .card-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-pink);
-      margin-bottom: 0.5rem;
+    @keyframes shimmer {
+      0% { opacity: 0.9; text-shadow: 0 0 20px #ffb6c1, 0 0 40px #ff69b4, 0 0 80px #ff1493; }
+      50% { opacity: 1; text-shadow: 0 0 30px #ffc0cb, 0 0 60px #ff99cc, 0 0 100px #ff69b4; }
+      100% { opacity: 0.9; text-shadow: 0 0 20px #ffb6c1, 0 0 40px #ff69b4, 0 0 80px #ff1493; }
     }
 
-    .info-card .card-text {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
+    .sub {
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      color: #ffe4ec;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+      font-style: italic;
     }
 
-    /* ============================================================
-       TAG PILLS
-       ============================================================ */
-    .tag-row {
+    /* all magical touches & surprises are inside this grid */
+    .magic-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+      margin: 1.8rem 0 1.2rem;
+    }
+
+    .touch-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem 1.5rem;
+      flex-wrap: wrap;
+      font-size: 1.1rem;
+      background: rgba(255, 200, 220, 0.08);
+      padding: 0.7rem 1.4rem;
+      border-radius: 100px;
+      border: 1px solid rgba(255, 180, 200, 0.25);
+      backdrop-filter: blur(4px);
+      transition: all 0.3s;
+    }
+
+    .touch-item:hover {
+      background: rgba(255, 180, 200, 0.18);
+      border-color: #ffb6c1;
+      transform: scale(1.02);
+    }
+
+    .touch-emoji {
+      font-size: 1.8rem;
+      filter: drop-shadow(0 0 10px #ff99cc);
+      animation: softBounce 2s infinite;
+    }
+
+    @keyframes softBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .touch-text {
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      color: #ffeef4;
+    }
+
+    .touch-text strong {
+      color: #ffb6c1;
+      font-weight: 600;
+      text-shadow: 0 0 12px #ff69b4;
+    }
+
+    /* 2 SURPRISES — hidden until clicked / revealed */
+    .surprise-zone {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 1.5rem;
-      position: relative;
-      z-index: 1;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 2rem;
     }
 
-    .tag {
-      padding: 0.4rem 1rem;
-      border-radius: 100px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      background: rgba(255, 77, 141, 0.12);
-      color: var(--accent-pink);
-      border: 1px solid rgba(255, 77, 141, 0.25);
-      transition: all 0.2s ease;
-    }
-
-    .tag:hover {
-      background: rgba(255, 77, 141, 0.25);
-      transform: translateY(-2px);
-    }
-
-    .tag.cyan {
-      background: rgba(34, 211, 238, 0.12);
-      color: var(--accent-cyan);
-      border-color: rgba(34, 211, 238, 0.25);
-    }
-
-    .tag.purple {
-      background: rgba(168, 85, 247, 0.12);
-      color: var(--accent-purple);
-      border-color: rgba(168, 85, 247, 0.25);
-    }
-
-    .tag.lime {
-      background: rgba(163, 230, 53, 0.12);
-      color: var(--accent-lime);
-      border-color: rgba(163, 230, 53, 0.25);
-    }
-
-    /* ============================================================
-       QUOTE / HIGHLIGHT BLOCK
-       ============================================================ */
-    .quote-block {
-      border-left: 3px solid var(--accent-pink);
-      padding: 1rem 0 1rem 1.5rem;
-      margin: 1.5rem 0;
-      font-size: 1.05rem;
-      font-style: italic;
-      color: var(--text-secondary);
-      max-width: 600px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ============================================================
-       HORIZONTAL SCROLL STRIP
-       ============================================================ */
-    .scroll-strip {
+    .surprise-btn {
+      background: transparent;
+      border: 2px solid #ff99cc;
+      color: #fff0f5;
+      padding: 0.9rem 2.2rem;
+      font-size: 1.2rem;
+      font-weight: 500;
+      border-radius: 50px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 25px #ff99cc66, inset 0 0 15px #ff99cc33;
+      transition: all 0.3s;
+      letter-spacing: 1.5px;
       display: flex;
-      gap: 1rem;
-      overflow-x: auto;
-      padding: 1rem 0;
-      scrollbar-width: thin;
-      scrollbar-color: var(--accent-pink) transparent;
+      align-items: center;
+      gap: 10px;
       position: relative;
-      z-index: 1;
-    }
-
-    .scroll-strip::-webkit-scrollbar {
-      height: 4px;
-    }
-
-    .scroll-strip::-webkit-scrollbar-thumb {
-      background: var(--accent-pink);
-      border-radius: 2px;
-    }
-
-    .strip-item {
-      flex: 0 0 auto;
-      width: 280px;
-      border-radius: var(--radius-md);
       overflow: hidden;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      transition: transform 0.3s ease;
     }
 
-    .strip-item:hover {
-      transform: translateY(-6px);
+    .surprise-btn:hover {
+      background: #ff99cc22;
+      border-color: #ffc0cb;
+      box-shadow: 0 0 40px #ff69b4, inset 0 0 20px #ffb6c1;
+      transform: scale(1.05);
     }
 
-    .strip-item img {
+    .surprise-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* hidden surprise messages */
+    .surprise-message {
+      display: none;
       width: 100%;
-      height: 180px;
-      object-fit: cover;
+      margin-top: 1.5rem;
+      padding: 1.2rem 1.8rem;
+      background: rgba(255, 200, 220, 0.12);
+      border-radius: 40px;
+      border-left: 5px solid #ff99cc;
+      border-right: 5px solid #ff99cc;
+      color: #ffe4f0;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      backdrop-filter: blur(10px);
+      animation: fadeSlide 0.6s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .surprise-message.show {
       display: block;
     }
 
-    .strip-item .strip-caption {
-      padding: 0.8rem 1rem;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
+    .surprise-message .heart {
+      color: #ff4d6d;
+      font-size: 1.5rem;
+      display: inline-block;
+      animation: pulse 1.2s infinite;
     }
 
-    /* ============================================================
-       ANIMATIONS
-       ============================================================ */
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1); }
     }
 
-    .animate-in {
-      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    /* ============================================================
-       RESPONSIVE
-       ============================================================ */
-    @media (max-width: 768px) {
-      .page {
-        padding: 3rem 1.5rem;
-      }
-
-      .image-collage {
-        grid-template-columns: repeat(6, 1fr);
-        grid-template-rows: repeat(3, 1fr);
-      }
-
-      .span-4, .span-6, .span-8, .span-12 {
-        grid-column: span 6;
-      }
-
-      .row-2 {
-        grid-row: span 1;
-      }
-
-      .site-header {
-        padding: 1rem 1.5rem;
-      }
-
-      .page-title {
-        font-size: clamp(2rem, 10vw, 3rem);
-      }
-    }
-
-    /* ============================================================
-       FOOTER
-       ============================================================ */
-    .site-footer {
-      padding: 3rem 5vw;
-      text-align: center;
-      border-top: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .site-footer .footer-brand {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      background: var(--gradient-main);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      font-size: 1.2rem;
+    /* Running-to-room effect (magical) */
+    .run-room {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      font-size: 2rem;
       margin-bottom: 0.5rem;
+    }
+
+    .run-room span {
+      display: inline-block;
+      animation: dashAway 1.6s infinite;
+    }
+
+    .run-room span:nth-child(2) { animation-delay: 0.15s; }
+    .run-room span:nth-child(3) { animation-delay: 0.3s; }
+    .run-room span:nth-child(4) { animation-delay: 0.45s; }
+
+    @keyframes dashAway {
+      0% { transform: translateX(0) scale(1); opacity: 1; }
+      60% { transform: translateX(40px) scale(0.8); opacity: 0.6; }
+      100% { transform: translateX(100px) scale(0.4); opacity: 0; }
+    }
+
+    /* extra teeth sparkling */
+    .teeth-sparkle {
+      display: inline-block;
+      animation: sparkle 1.8s infinite;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { text-shadow: 0 0 5px white, 0 0 15px #ffb6c1; }
+      50% { text-shadow: 0 0 15px white, 0 0 30px #ff69b4, 0 0 45px #ff1493; }
+    }
+
+    /* responsive */
+    @media (max-width: 600px) {
+      .card { padding: 1.5rem 1rem; border-radius: 40px; }
+      h1 { font-size: 2rem; letter-spacing: 3px; }
+      .touch-item { font-size: 0.95rem; padding: 0.6rem 1rem; }
+      .surprise-btn { padding: 0.7rem 1.2rem; font-size: 1rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ============================================================
-       SITE HEADER
-       ============================================================ -->
-  <header class="site-header">
-    <div class="logo">NE·GENZ</div>
-    <div class="page-counter">
-      <span class="dot"></span>
-      <span id="pageIndicator">01 / 20</span>
-    </div>
-  </header>
+  <!-- magical canvas for particles & hearts -->
+  <canvas id="magicCanvas"></canvas>
 
-  <!-- ============================================================
-       PAGE 01 — INTRO / HERO
-       ============================================================ -->
-  <section class="page" data-page="1">
-    <div class="bg-glow bg-glow-1"></div>
-    <div class="bg-glow bg-glow-2"></div>
-    <div class="bg-grid"></div>
-    <div class="page-label">The Northeast Drop</div>
-    <h1 class="page-title">
-      <span class="highlight">20</span> Places<br>
-      That Break<br>
-      Your <span class="highlight">FYP</span>
-    </h1>
-    <p class="page-subtitle">
-      Darjeeling to Dzukou. Aizawl to Tumjang. This is the Northeast India
-      you didn't see on your feed — but should have. Scroll through,
-      screenshot everything, and start planning.
-    </p>
-    <div class="image-collage">
-      <div class="collage-img span-8 row-2">
-        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1200&q=80" alt="Himalayan mountains">
-        <div class="img-caption">Kanchenjunga views · Darjeeling</div>
-      </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600&q=80" alt="Tea gardens">
-        <div class="img-caption">Tea estates · Darjeeling</div>
-      </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600&q=80" alt="Mountain valley">
-        <div class="img-caption">Valley trails · Northeast</div>
-      </div>
-    </div>
-    <div class="tag-row">
-      <span class="tag">#NortheastIndia</span>
-      <span class="tag cyan">#Offbeat</span>
-      <span class="tag purple">#GenZTravel</span>
-      <span class="tag lime">#NotYourAverageTrip</span>
-    </div>
-  </section>
+  <div class="card">
+    <h1>✨ 2027 ✨</h1>
+    <div class="sub">12:01 AM · a new beginning</div>
 
-  <!-- ============================================================
-       PAGE 02 — DARJEELING
-       ============================================================ -->
-  <section class="page" data-page="2">
-    <div class="bg-glow bg-glow-3"></div>
-    <div class="page-label">Page 02 · West Bengal</div>
-    <h2 class="page-title">Darjeeling<br><span class="highlight">Queen of the Hills</span></h2>
-    <p class="page-subtitle">
-      The name says it all. Darjeeling translates to "Land of the Thunderbolt"
-      in Tibetan — and honestly, the views hit like one. Kanchenjunga, the
-      Toy Train, and tea that ruins every other tea for you.
-    </p>
-    <div class="image-collage">
-      <div class="collage-img span-6 row-2">
-        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=900&q=80" alt="Kanchenjunga">
-        <div class="img-caption">Kanchenjunga sunrise · Tiger Hill</div>
-      </div>
-      <div class="collage-img span-6">
-        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=700&q=80" alt="Tea garden">
-        <div class="img-caption">Happy Valley Tea Estate</div>
-      </div>
-      <div class="collage-img span-6">
-        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=700&q=80" alt="Toy train">
-        <div class="img-caption">Darjeeling Himalayan Railway</div>
-      </div>
-    </div>
-    <div class="info-row">
-      <div class="info-card">
-        <div class="card-icon">🚂</div>
-        <div class="card-title">Toy Train</div>
-        <div class="card-text">UNESCO World Heritage. Built 1881. Still chugging. Still iconic.</div>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">🍵</div>
-        <div class="card-title">Tea</div>
-        <div class="card-text">Muscatel flavor. Global flex. The reason your iced tea tastes mid.</div>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">🏔️</div>
-        <div class="card-title">Kanchenjunga</div>
-        <div class="card-text">Third highest peak on Earth. Visible from Tiger Hill at dawn.</div>
-      </div>
-    </div>
-    <div class="tag-row">
-      <span class="tag">#Darjeeling</span>
-      <span class="tag cyan">#ToyTrain</span>
-      <span class="tag purple">#TeaLover</span>
-    </div>
-  </section>
+    <!-- magical touches (her smile, extra teeth, nakhre, running to room, dressing, hair) -->
+    <div class="magic-grid">
 
-  <!-- ============================================================
-       PAGE 03 — DARJEELING DETAILS
-       ============================================================ -->
-  <section class="page" data-page="3">
-    <div class="page-label">Page 03 · Deep Dive</div>
-    <h2 class="page-title">More <span class="highlight">Darjeeling</span><br>Than You Can Handle</h2>
-    <p class="page-subtitle">
-      Beyond the postcard shots. Monasteries, markets, and the kind of
-      mountain air that makes you forget your screen time.
-    </p>
-    <div class="image-collage">
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=600&q=80" alt="Monastery">
-        <div class="img-caption">Bhutia Basti Monastery</div>
+      <!-- 1. her smile + extra teeth -->
+      <div class="touch-item">
+        <span class="touch-emoji">😊</span>
+        <span class="touch-text">her <strong>smile</strong> & that <strong class="teeth-sparkle">one extra teeth</strong></span>
       </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600&q=80" alt="Tea">
-        <div class="img-caption">Tea tasting · Happy Valley</div>
-      </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600&q=80" alt="Mountains">
-        <div class="img-caption">Singalila Ridge views</div>
-      </div>
-    </div>
-    <div class="quote-block">
-      "Darjeeling has six T's: Tea, Teak, Tourism, Toy Train, Tiger Hill,
-      and Trekkers' paradise." — local wisdom
-    </div>
-    <div class="tag-row">
-      <span class="tag">#MonasteryVibes</span>
-      <span class="tag cyan">#TigerHill</span>
-      <span class="tag purple">#Singalila</span>
-    </div>
-  </section>
 
-  <!-- ============================================================
-       PAGE 04 — AIZAWL
-       ============================================================ -->
-  <section class="page" data-page="4">
-    <div class="bg-glow bg-glow-1"></div>
-    <div class="page-label">Page 04 · Mizoram</div>
-    <h2 class="page-title">Aizawl<br><span class="highlight">Hilltop Capital</span></h2>
-    <p class="page-subtitle">
-      Perched at 1,132 meters, Aizawl is Mizoram's capital and a whole
-      vibe. Rolling hills, churches on every corner, and a market scene
-      that's pure chaos in the best way.
-    </p>
-    <div class="image-collage">
-      <div class="collage-img span-6 row-2">
-        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=900&q=80" alt="Aizawl hills">
-        <div class="img-caption">Aizawl cityscape · rolling hills</div>
+      <!-- 2. her nakhre -->
+      <div class="touch-item">
+        <span class="touch-emoji">🌸</span>
+        <span class="touch-text"><strong>nakhre</strong> — the way she pouts & demands the world</span>
       </div>
-      <div class="collage-img span-6">
-        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=700&q=80" alt="Mizoram hills">
-        <div class="img-caption">Durtlang Hills trek views</div>
-      </div>
-      <div class="collage-img span-6">
-        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=700&q=80" alt="Bazaar">
-        <div class="img-caption">Bara Bazaar · local life</div>
-      </div>
-    </div>
-    <div class="info-row">
-      <div class="info-card">
-        <div class="card-icon">⛪</div>
-        <div class="card-title">Solomon's Temple</div>
-        <div class="card-text">A massive architectural flex. Open to all. Pure Mizo Christian ethos.</div>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">🛍️</div>
-        <div class="card-title">Bara Bazaar</div>
-        <div class="card-text">Fresh produce, handwoven textiles, and bamboo shoot stir-fry.</div>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">🥾</div>
-        <div class="card-title">Durtlang Hills</div>
-        <div class="card-text">Steep trek. Unreal payoff. The whole city spreads out below.</div>
-      </div>
-    </div>
-    <div class="tag-row">
-      <span class="tag">#Aizawl</span>
-      <span class="tag cyan">#Mizoram</span>
-      <span class="tag purple">#HilltopVibes</span>
-    </div>
-  </section>
 
-  <!-- ============================================================
-       PAGE 05 — AIZAWL CULTURE
-       ============================================================ -->
-  <section class="page" data-page="5">
-    <div class="page-label">Page 05 · Culture Check</div>
-    <h2 class="page-title">Mizo <span class="highlight">Culture</span><br>Is a Whole Mood</h2>
-    <p class="page-subtitle">
-      Tlawmngaihna. It's an untranslatable Mizo code of ethics — hospitality,
-      kindness, selflessness. Basically, the opposite of your group chat.
-    </p>
-    <div class="image-collage">
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=600&q=80" alt="Mizo village">
-        <div class="img-caption">Reiek Heritage Village</div>
+      <!-- 3. running to her room (koi dikh na lee) -->
+      <div class="touch-item">
+        <span class="touch-emoji">🏃‍♀️</span>
+        <span class="touch-text">running to her room — <strong>“koi dikh na lee”</strong></span>
       </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600&q=80" alt="Mizo food">
-        <div class="img-caption">Bamboo shoot stew · local delicacy</div>
-      </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600&q=80" alt="Mizo hills">
-        <div class="img-caption">Reiek Peak trek views</div>
-      </div>
-    </div>
-    <div class="quote-block">
-      "The Mizos are world-renowned for their hospitality — a close-knit
-      society bound by Tlawmngaihna."
-    </div>
-    <div class="tag-row">
-      <span class="tag">#Tlawmngaihna</span>
-      <span class="tag cyan">#ReiekPeak</span>
-      <span class="tag purple">#MizoFood</span>
-    </div>
-  </section>
 
-  <!-- ============================================================
-       PAGE 06 — DZUKOU VALLEY
-       ============================================================ -->
-  <section class="page" data-page="6">
-    <div class="bg-glow bg-glow-2"></div>
-    <div class="page-label">Page 06 · Nagaland / Manipur</div>
-    <h2 class="page-title">Dzukou<br><span class="highlight">Valley</span></h2>
-    <p class="page-subtitle">
-      "Soulless and dull" is what the name supposedly means — but that's
-      the biggest lie in the Northeast. Dzukou is a carpet of wildflowers,
-      rolling hills, and treks that humble your gym routine.
-    </p>
-    <div class="image-collage">
-      <div class="collage-img span-8 row-2">
-        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=1000&q=80" alt="Dzukou Valley">
-        <div class="img-caption">Dzukou Valley · the iconic trail</div>
+      <!-- 4. dressing style -->
+      <div class="touch-item">
+        <span class="touch-emoji">👗</span>
+        <span class="touch-text">her <strong>dressing style</strong> — effortless, magical, hers</span>
       </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=80" alt="Valley flowers">
-        <div class="img-caption">Dzukou Lily season · June-July</div>
-      </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600&q=80" alt="Trek">
-        <div class="img-caption">Trekking route · Viswema side</div>
-      </div>
-    </div>
-    <div class="info-row">
-      <div class="info-card">
-        <div class="card-icon">🌺</div>
-        <div class="card-title">Dzukou Lily</div>
-        <div class="card-text">The valley's signature flower. Blooms April–September. Pure magic.</div>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">🥾</div>
-        <div class="card-title">The Trek</div>
-        <div class="card-text">~9 km. 5–6 hours. Steep, slippery, worth every step.</div>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">🚫</div>
-        <div class="card-title">Plastic-Free</div>
-        <div class="card-text">Security deposit for plastic. Bring it back. The valley stays pristine.</div>
-      </div>
-    </div>
-    <div class="tag-row">
-      <span class="tag">#DzukouValley</span>
-      <span class="tag cyan">#Nagaland</span>
-      <span class="tag purple">#Trekking</span>
-      <span class="tag lime">#PlasticFree</span>
-    </div>
-  </section>
 
-  <!-- ============================================================
-       PAGE 07 — DZUKOU LEGENDS
-       ============================================================ -->
-  <section class="page" data-page="7">
-    <div class="page-label">Page 07 · Lore</div>
-    <h2 class="page-title">The <span class="highlight">Legends</span><br>of Dzukou</h2>
-    <p class="page-subtitle">
-      Every valley has a story. Dzukou has several — spirits, secret
-      forests, and a name that changes depending on who you ask.
-    </p>
-    <div class="image-collage">
-      <div class="collage-img span-6">
-        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=700&q=80" alt="Mystic valley">
-        <div class="img-caption">Mist rolling over the valley</div>
+      <!-- 5. hair: mujhe pasand hai jaisa woh hai -->
+      <div class="touch-item">
+        <span class="touch-emoji">💇‍♀️</span>
+        <span class="touch-text">her <strong>hair</strong> — <strong>“mujhe pasand hai jaisa woh hai”</strong></span>
       </div>
-      <div class="collage-img span-6">
-        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=700&q=80" alt="Forest trail">
-        <div class="img-caption">Dense forests · local folklore territory</div>
-      </div>
-    </div>
-    <div class="quote-block">
-      "In the Mao language, 'Dzukou' means 'Valley of Cold Water.' The Meiteis
-      call it the 'Valley of Flowers.' The Angamis say 'soulless.' Pick your
-      vibe."
-    </div>
-    <div class="tag-row">
-      <span class="tag">#Folklore</span>
-      <span class="tag cyan">#NagaLegends</span>
-      <span class="tag purple">#ValleyOfFlowers</span>
-    </div>
-  </section>
 
-  <!-- ============================================================
-       PAGE 08 — TUMJANG PEAK
-       ============================================================ -->
-  <section class="page" data-page="8">
-    <div class="bg-glow bg-glow-3"></div>
-    <div class="page-label">Page 08 · Assam</div>
-    <h2 class="page-title">Tumjang<br><span class="highlight">Peak</span></h2>
-    <p class="page-subtitle">
-      Assam's highest peak. 1,860 meters. Located in Dima Hasao district.
-      Cloud-surfing, 360° views, and a trek that's actually doable for
-      beginners. No gatekeeping here.
-    </p>
-    <div class="image-collage">
-      <div class="collage-img span-6 row-2">
-        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=900&q=80" alt="Tumjang peak">
-        <div class="img-caption">Tumjang Peak · Assam's highest</div>
-      </div>
-      <div class="collage-img span-6">
-        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=700&q=80" alt="Cloud surfing">
-        <div class="img-caption">Cloud-surfing experience</div>
-      </div>
-      <div class="collage-img span-6">
-        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=700&q=80" alt="Trek trail">
-        <div class="img-caption">Trail from P. Leikul village</div>
+      <!-- 6. extra magical touch: mujhe bohot pasand hai yeh teeno -->
+      <div class="touch-item">
+        <span class="touch-emoji">💖</span>
+        <span class="touch-text"><strong>“mujhe bohot pasand hai yeh teeno”</strong> — always</span>
       </div>
     </div>
-    <div class="info-row">
-      <div class="info-card">
-        <div class="card-icon">⛰️</div>
-        <div class="card-title">Elevation</div>
-        <div class="card-text">1,860 meters. Highest point in Assam. Borail range.</div>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">🥾</div>
-        <div class="card-title">Difficulty</div>
-        <div class="card-text">Moderate. 2–3 hours. Beginner-friendly. No excuses.</div>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">☁️</div>
-        <div class="card-title">Cloud Surfing</div>
-        <div class="card-text">The famous experience. You're literally above the clouds.</div>
-      </div>
-    </div>
-    <div class="tag-row">
-      <span class="tag">#TumjangPeak</span>
-      <span class="tag cyan">#Assam</span>
-      <span class="tag purple">#CloudSurfing</span>
-      <span class="tag lime">#BeginnerTrek</span>
-    </div>
-  </section>
 
-  <!-- ============================================================
-       PAGE 09 — TUMJANG VILLAGE
-       ============================================================ -->
-  <section class="page" data-page="9">
-    <div class="page-label">Page 09 · Kuki Heritage</div>
-    <h2 class="page-title">Tumjang <span class="highlight">Village</span><br>Hidden Gem</h2>
-    <p class="page-subtitle">
-      The peak is named after the village. "Tum" is a rare tree in Kuki
-      dialect. The village is small, the culture is rich, and the views
-      are unreal.
-    </p>
-    <div class="image-collage">
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=600&q=80" alt="Village">
-        <div class="img-caption">Tumjang village · Barail Hills</div>
-      </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600&q=80" alt="Kuki culture">
-        <div class="img-caption">Kuki community · local life</div>
-      </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600&q=80" alt="Hills">
-        <div class="img-caption">Barail range views</div>
-      </div>
+    <!-- running-to-room animated row (visual magic) -->
+    <div class="run-room">
+      <span>🚶‍♀️</span>
+      <span>💨</span>
+      <span>🏃‍♀️</span>
+      <span>🚪</span>
     </div>
-    <div class="quote-block">
-      "Tumjang is becoming a new hotspot for domestic travelers — an
-      unexplored natural beauty and cultural heritage of the Kuki people."
-    </div>
-    <div class="tag-row">
-      <span class="tag">#KukiCulture</span>
-      <span class="tag cyan">#BarailHills</span>
-      <span class="tag purple">#OffbeatAssam</span>
-    </div>
-  </section>
 
-  <!-- ============================================================
-       PAGE 10 — DARJEELING TOY TRAIN
-       ============================================================ -->
-  <section class="page" data-page="10">
-    <div class="bg-glow bg-glow-1"></div>
-    <div class="page-label">Page 10 · UNESCO Flex</div>
-    <h2 class="page-title">The <span class="highlight">Toy Train</span><br>Is Not a Toy</h2>
-    <p class="page-subtitle">
-      Built in 1881. 88 km. 13 stations. A UNESCO World Heritage Site.
-      The steam locomotive still runs. It's nostalgia on rails, and it's
-      honestly a whole aesthetic.
-    </p>
-    <div class="image-collage">
-      <div class="collage-img span-8 row-2">
-        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=1000&q=80" alt="Toy train">
-        <div class="img-caption">Darjeeling Himalayan Railway · steam era vibes</div>
-      </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=80" alt="Train view">
-        <div class="img-caption">Ghum · highest station in India</div>
-      </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600&q=80" alt="Track">
-        <div class="img-caption">Z-shaped reverses · pure engineering</div>
-      </div>
+    <!-- 2 SURPRISES -->
+    <div class="surprise-zone">
+      <button class="surprise-btn" id="surpriseBtn1">✨ surprise 1 ✨</button>
+      <button class="surprise-btn" id="surpriseBtn2">❤️ surprise 2 ❤️</button>
     </div>
-    <div class="tag-row">
-      <span class="tag">#ToyTrain</span>
-      <span class="tag cyan">#UNESCO</span>
-      <span class="tag purple">#SteamLocomotive</span>
-      <span class="tag lime">#HeritageRail</span>
-    </div>
-  </section>
 
-  <!-- ============================================================
-       PAGE 11 — DARJEELING MONASTERIES
-       ============================================================ -->
-  <section class="page" data-page="11">
-    <div class="page-label">Page 11 · Spiritual Side</div>
-    <h2 class="page-title">Monasteries<br>That <span class="highlight">Hit Different</span></h2>
-    <p class="page-subtitle">
-      Darjeeling isn't just tea and trains. The monasteries are vibrant,
-      the peace pagoda is stunning, and the vibe is... unexpectedly calm.
-    </p>
-    <div class="image-collage">
-      <div class="collage-img span-6">
-        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=700&q=80" alt="Peace Pagoda">
-        <div class="img-caption">Japanese Peace Pagoda</div>
-      </div>
-      <div class="collage-img span-6">
-        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=700&q=80" alt="Monastery">
-        <div class="img-caption">Druk Sangak Choling Gompa</div>
-      </div>
-      <div class="collage-img span-12">
-        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1200&q=80" alt="Buddha statue">
-        <div class="img-caption">One of the largest Buddha statues in West Bengal</div>
-      </div>
+    <!-- hidden surprise messages -->
+    <div id="surpriseMsg1" class="surprise-message">
+      <span class="heart">❤️</span> <strong>You are my favourite notification.</strong> Every year, every moment — I choose you. Your smile, your nakhre, your running to your room — <em>“koi dikh na lee”</em> — I love every bit. Happy New Year 2027, my love. <span class="heart">❤️</span>
     </div>
-    <div class="tag-row">
-      <span class="tag">#PeacePagoda</span>
-      <span class="tag cyan">#BuddhistVibes</span>
-      <span class="tag purple">#DaliMonastery</span>
-    </div>
-  </section>
 
-  <!-- ============================================================
-       PAGE 12 — AIZAWL MARKETS
-       ============================================================ -->
-  <section class="page" data-page="12">
-    <div class="bg-glow bg-glow-2"></div>
-    <div class="page-label">Page 12 · Market Scene</div>
-    <h2 class="page-title">Bara <span class="highlight">Bazaar</span><br>Chaos & Color</h2>
-    <p class="page-subtitle">
-      The central hub of Aizawl. Fresh produce, handwoven textiles, and
-      food that'll change your perspective on "local cuisine."
-    </p>
-    <div class="image-collage">
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600&q=80" alt="Market">
-        <div class="img-caption">Bara Bazaar · Aizawl</div>
-      </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600&q=80" alt="Textiles">
-        <div class="img-caption">Handwoven textiles · Puanchei</div>
-      </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=80" alt="Food">
-        <div class="img-caption">Mizo thali · bamboo shoot stir-fry</div>
-      </div>
+    <div id="surpriseMsg2" class="surprise-message">
+      <span class="heart">✨</span> <strong>I love the way you are.</strong> Your hair, your dressing style, your one extra teeth — <em>“mujhe pasand hai jaisa woh hai”</em>. And “mujhe bohot pasand hai yeh teeno” — I never want you to change. Here’s to forever. <span class="heart">✨</span>
     </div>
-    <div class="quote-block">
-      "Bara Bazaar is where you might stumble across everything — from fresh
-      produce to handwoven textiles — and the best local delicacies."
-    </div>
-    <div class="tag-row">
-      <span class="tag">#BaraBazaar</span>
-      <span class="tag cyan">#MizoThali</span>
-      <span class="tag purple">#MarketVibes</span>
-    </div>
-  </section>
+  </div>
 
-  <!-- ============================================================
-       PAGE 13 — DZUKOU TREK DETAILS
-       ============================================================ -->
-  <section class="page" data-page="13">
-    <div class="page-label">Page 13 · Trek Intel</div>
-    <h2 class="page-title">Dzukou <span class="highlight">Trek</span><br>What You Need to Know</h2>
-    <p class="page-subtitle">
-      Three routes. Two from Nagaland. One from Manipur. All of them
-      will make your legs question your life choices. But the views?
-      Unmatched.
-    </p>
-    <div class="image-collage">
-      <div class="collage-img span-6">
-        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=700&q=80" alt="Trek route">
-        <div class="img-caption">Viswema route · most popular</div>
-      </div>
-      <div class="collage-img span-6">
-        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=700&q=80" alt="Campsite">
-        <div class="img-caption">Dzukou campsite · 2,400m altitude</div>
-      </div>
-    </div>
-    <div class="info-row">
-      <div class="info-card">
-        <div class="card-icon">📍</div>
-        <div class="card-title">Viswema Route</div>
-        <div class="card-text">Established. Well-trodden. Vehicle access to start. Safest bet.</div>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">📍</div>
-        <div class="card-title">Jakhama Route</div>
-        <div class="card-text">Newer. Shorter. But longer walk. Choose wisely.</div>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">📍</div>
-        <div class="card-title">Manipur Side</div>
-        <div class="card-text">6-hour trek from Mount Tempu. Harsh terrain. For the brave.</div>
-      </div>
-    </div>
-    <div class="tag-row">
-      <span class="tag">#TrekIntel</span>
-      <span class="tag cyan">#Viswema</span>
-      <span class="tag purple">#Jakhama</span>
-      <span class="tag lime">#GuideRequired</span>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       PAGE 14 — DZUKOU BIODIVERSITY
-       ============================================================ -->
-  <section class="page" data-page="14">
-    <div class="bg-glow bg-glow-3"></div>
-    <div class="page-label">Page 14 · Flora & Fauna</div>
-    <h2 class="page-title">Dzukou Is<br><span class="highlight">Alive</span></h2>
-    <p class="page-subtitle">
-      Rhododendrons. Wildflowers. The Blyth's Tragopan pheasant.
-      Asiatic black bears. Indian elephants. Leopards. This valley
-      is not just pretty — it's a whole ecosystem.
-    </p>
-    <div class="image-collage">
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=80" alt="Flowers">
-        <div class="img-caption">Rhododendrons · April–September</div>
-      </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600&q=80" alt="Wildlife">
-        <div class="img-caption">Blyth's Tragopan · state bird of Nagaland</div>
-      </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600&q=80" alt="Forest">
-        <div class="img-caption">Dense forests · Pulie Badze Sanctuary nearby</div>
-      </div>
-    </div>
-    <div class="tag-row">
-      <span class="tag">#Biodiversity</span>
-      <span class="tag cyan">#DzukouLily</span>
-      <span class="tag purple">#Wildlife</span>
-      <span class="tag lime">#Conservation</span>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       PAGE 15 — DARJEELING SUNRISE
-       ============================================================ -->
-  <section class="page" data-page="15">
-    <div class="page-label">Page 15 · The Ritual</div>
-    <h2 class="page-title">Tiger Hill<br><span class="highlight">Sunrise</span></h2>
-    <p class="page-subtitle">
-      The most popular activity in Darjeeling. You wake up at 4 AM.
-      You freeze. You wait. And then Kanchenjunga turns gold.
-      Worth it. Every single time.
-    </p>
-    <div class="image-collage">
-      <div class="collage-img span-12 row-2">
-        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1200&q=80" alt="Sunrise">
-        <div class="img-caption">Kanchenjunga at dawn · Tiger Hill</div>
-      </div>
-      <div class="collage-img span-6">
-        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=700&q=80" alt="Sunset">
-        <div class="img-caption">Sunset hues · Darjeeling</div>
-      </div>
-      <div class="collage-img span-6">
-        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=700&q=80" alt="Mist">
-        <div class="img-caption">Mist-covered mountains</div>
-      </div>
-    </div>
-    <div class="tag-row">
-      <span class="tag">#TigerHill</span>
-      <span class="tag cyan">#SunriseChaser</span>
-      <span class="tag purple">#Kanchenjunga</span>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       PAGE 16 — AIZAWL TREKS
-       ============================================================ -->
-  <section class="page" data-page="16">
-    <div class="bg-glow bg-glow-1"></div>
-    <div class="page-label">Page 16 · Adventure</div>
-    <h2 class="page-title">Aizawl <span class="highlight">Treks</span><br>Beyond the City</h2>
-    <p class="page-subtitle">
-      Reiek Peak. Dampa Tiger Reserve. Hmuifang. Tamdil. Aizawl is a
-      gateway to some of the most underrated trails in the Northeast.
-    </p>
-    <div class="image-collage">
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600&q=80" alt="Reiek">
-        <div class="img-caption">Reiek Peak · accessible hike</div>
-      </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=80" alt="Dampa">
-        <div class="img-caption">Dampa Tiger Reserve · wildlife spotting</div>
-      </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600&q=80" alt="Hmuifang">
-        <div class="img-caption">Hmuifang · scenic drives</div>
-      </div>
-    </div>
-    <div class="tag-row">
-      <span class="tag">#ReiekPeak</span>
-      <span class="tag cyan">#DampaTigerReserve</span>
-      <span class="tag purple">#Hmuifang</span>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       PAGE 17 — TUMJANG TREK DETAILS
-       ============================================================ -->
-  <section class="page" data-page="17">
-    <div class="page-label">Page 17 · Trek Intel</div>
-    <h2 class="page-title">Tumjang <span class="highlight">Trek</span><br>Beginner Friendly</h2>
-    <p class="page-subtitle">
-      Not every trek needs to be a near-death experience. Tumjang is
-      moderate, 2–3 hours, and the payoff is a 360° view that'll
-      make your camera roll jealous.
-    </p>
-    <div class="image-collage">
-      <div class="collage-img span-6">
-        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=700&q=80" alt="Tumjang trail">
-        <div class="img-caption">Trail from P. Leikul village</div>
-      </div>
-      <div class="collage-img span-6">
-        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=700&q=80" alt="Summit view">
-        <div class="img-caption">360° summit views</div>
-      </div>
-    </div>
-    <div class="info-row">
-      <div class="info-card">
-        <div class="card-icon">⏱️</div>
-        <div class="card-title">Duration</div>
-        <div class="card-text">2–3 hours. Short. Sweet. Doable in a day.</div>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">📏</div>
-        <div class="card-title">Distance</div>
-        <div class="card-text">~5 km to the top. Moderate difficulty.</div>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">🌤️</div>
-        <div class="card-title">Best Time</div>
-        <div class="card-text">Post-monsoon. Clear skies. Cloud-surfing season.</div>
-      </div>
-    </div>
-    <div class="tag-row">
-      <span class="tag">#TumjangTrek</span>
-      <span class="tag cyan">#BeginnerFriendly</span>
-      <span class="tag purple">#360Views</span>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       PAGE 18 — FOOD GUIDE
-       ============================================================ -->
-  <section class="page" data-page="18">
-    <div class="bg-glow bg-glow-2"></div>
-    <div class="page-label">Page 18 · Food Drop</div>
-    <h2 class="page-title">Eat Your<br><span class="highlight">Way Through</span></h2>
-    <p class="page-subtitle">
-      Momos. Thukpa. Bamboo shoot stew. Mizo thali. Darjeeling tea.
-      The Northeast doesn't miss when it comes to food.
-    </p>
-    <div class="image-collage">
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600&q=80" alt="Momos">
-        <div class="img-caption">Fried momos · Kunga, Darjeeling</div>
-      </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600&q=80" alt="Thukpa">
-        <div class="img-caption">Thukpa · Tibetan comfort food</div>
-      </div>
-      <div class="collage-img span-4">
-        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=80" alt="Mizo food">
-        <div class="img-caption">Bamboo shoot stir-fry · Mizo classic</div>
-      </div>
-    </div>
-    <div class="tag-row">
-      <span class="tag">#Momos</span>
-      <span class="tag cyan">#Thukpa</span>
-      <span class="tag purple">#BambooShoot</span>
-      <span class="tag lime">#DarjeelingTea</span>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       PAGE 19 — PRACTICAL TIPS
-       ============================================================ -->
-  <section class="page" data-page="19">
-    <div class="page-label">Page 19 · Real Talk</div>
-    <h2 class="page-title">Before <span class="highlight">You Go</span><br>The Practical Stuff</h2>
-    <p class="page-subtitle">
-      No gatekeeping. Here's what you actually need to know before
-      booking that ticket to the Northeast.
-    </p>
-    <div class="info-row">
-      <div class="info-card">
-        <div class="card-icon">✈️</div>
-        <div class="card-title">Getting There</div>
-        <div class="card-text">Bagdogra for Darjeeling. Lengpui for Aizawl. Dimapur for Dzukou. Plan ahead.</div>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">🎒</div>
-        <div class="card-title">Pack Smart</div>
-        <div class="card-text">Warm layers. Trek shoes. Rain jacket. The mountains don't care about your fit.</div>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">📅</div>
-        <div class="card-title">Best Season</div>
-        <div class="card-text">Post-monsoon (Oct–Nov) for clear views. June–July for Dzukou lilies.</div>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">💵</div>
-        <div class="card-title">Cash</div>
-        <div class="card-text">ATMs are scarce in the hills. Carry cash. UPI works in most towns.</div>
-      </div>
-    </div>
-    <div class="tag-row">
-      <span class="tag">#TravelTips</span>
-      <span class="tag cyan">#PlanAhead</span>
-      <span class="tag purple">#PackSmart</span>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       PAGE 20 — OUTRO
-       ============================================================ -->
-  <section class="page" data-page="20">
-    <div class="bg-glow bg-glow-1"></div>
-    <div class="bg-glow bg-glow-3"></div>
-    <div class="page-label">Page 20 · The End</div>
-    <h2 class="page-title">Now <span class="highlight">Go</span><br>Touch Grass</h2>
-    <p class="page-subtitle">
-      You've seen the photos. You've read the intel. The Northeast is
-      waiting. Darjeeling, Aizawl, Dzukou, Tumjang — pick one. Or do
-      all four. Just don't stay on your phone.
-    </p>
-    <div class="image-collage">
-      <div class="collage-img span-12 row-2">
-        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1200&q=80" alt="Northeast India">
-        <div class="img-caption">The Northeast · worth every mile</div>
-      </div>
-    </div>
-    <div class="tag-row">
-      <span class="tag">#NortheastIndia</span>
-      <span class="tag cyan">#TravelNow</span>
-      <span class="tag purple">#GenZExplorer</span>
-      <span class="tag lime">#TouchGrass</span>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       FOOTER
-       ============================================================ -->
-  <footer class="site-footer">
-    <div class="footer-brand">NE·GENZ</div>
-    <p>20 pages. 4 destinations. Infinite vibes. Built for the scroll generation.</p>
-  </footer>
-
-  <!-- ============================================================
-       JAVASCRIPT — page counter + scroll animations
-       ============================================================ -->
   <script>
     (function() {
-      // Page counter
-      const pageIndicator = document.getElementById('pageIndicator');
-      const pages = document.querySelectorAll('.page');
+      // ---------- MAGICAL CANVAS (stars, hearts, sparkles) ----------
+      const canvas = document.getElementById('magicCanvas');
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let particles = [];
 
-      function updatePageIndicator() {
-        const scrollY = window.scrollY;
-        const windowHeight = window.innerHeight;
-        const currentPage = Math.min(Math.max(Math.floor(scrollY / windowHeight) + 1, 1), 20);
-        pageIndicator.textContent = String(currentPage).padStart(2, '0') + ' / 20';
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // Particle types: 0 = star, 1 = heart, 2 = sparkle dot
+      class Particle {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.size = Math.random() * 5 + 2;
+          this.speedX = (Math.random() - 0.5) * 0.6;
+          this.speedY = (Math.random() - 0.5) * 0.6 - 0.2; // slight upward drift
+          this.type = Math.floor(Math.random() * 3); // 0,1,2
+          this.alpha = Math.random() * 0.6 + 0.2;
+          this.twinkle = Math.random() * 0.02 + 0.005;
+          this.phase = Math.random() * Math.PI * 2;
+        }
+
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+          // wrap around edges
+          if (this.x < 0) this.x = width;
+          if (this.x > width) this.x = 0;
+          if (this.y < 0) this.y = height;
+          if (this.y > height) this.y = 0;
+          // twinkle effect on alpha
+          this.phase += this.twinkle;
+          this.alpha = 0.3 + 0.4 * Math.sin(this.phase) + 0.2;
+        }
+
+        draw() {
+          ctx.save();
+          ctx.globalAlpha = Math.min(this.alpha, 0.9);
+          ctx.shadowColor = '#ffb6c1';
+          ctx.shadowBlur = 15;
+
+          if (this.type === 0) { // star
+            ctx.fillStyle = '#fff9e6';
+            ctx.shadowColor = '#ffe066';
+            ctx.beginPath();
+            for (let i = 0; i < 5; i++) {
+              const angle = (i * 72 - 36) * Math.PI / 180;
+              const x1 = this.x + Math.cos(angle) * this.size;
+              const y1 = this.y + Math.sin(angle) * this.size;
+              if (i === 0) ctx.moveTo(x1, y1);
+              else ctx.lineTo(x1, y1);
+              const angle2 = ((i + 1) * 72) * Math.PI / 180;
+              const x2 = this.x + Math.cos(angle2) * this.size * 0.4;
+              const y2 = this.y + Math.sin(angle2) * this.size * 0.4;
+              ctx.lineTo(x2, y2);
+            }
+            ctx.closePath();
+            ctx.fill();
+          } else if (this.type === 1) { // heart
+            ctx.fillStyle = '#ff4d6d';
+            ctx.shadowColor = '#ff99cc';
+            ctx.shadowBlur = 18;
+            ctx.beginPath();
+            const s = this.size * 1.2;
+            ctx.moveTo(this.x, this.y + s * 0.3);
+            ctx.bezierCurveTo(this.x - s, this.y - s * 0.4, this.x - s * 0.6, this.y - s * 1.2, this.x, this.y - s * 0.6);
+            ctx.bezierCurveTo(this.x + s * 0.6, this.y - s * 1.2, this.x + s, this.y - s * 0.4, this.x, this.y + s * 0.3);
+            ctx.fill();
+          } else { // sparkle dot
+            ctx.fillStyle = '#ffd9e6';
+            ctx.shadowColor = '#ffb6c1';
+            ctx.shadowBlur = 12;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size * 0.7, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
       }
 
-      window.addEventListener('scroll', updatePageIndicator, { passive: true });
-      updatePageIndicator();
+      function initParticles(count = 120) {
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          particles.push(new Particle());
+        }
+      }
+      initParticles(150);
 
-      // Intersection observer for fade-in animations
-      const observerOptions = {
-        threshold: 0.15,
-        rootMargin: '0px 0px -50px 0px'
-      };
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animate-in');
-          }
+      function animateCanvas() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => {
+          p.update();
+          p.draw();
         });
-      }, observerOptions);
+        requestAnimationFrame(animateCanvas);
+      }
+      animateCanvas();
 
-      // Observe all pages and info cards
-      pages.forEach(page => {
-        observer.observe(page);
+      // ---------- SURPRISE BUTTONS ----------
+      const btn1 = document.getElementById('surpriseBtn1');
+      const btn2 = document.getElementById('surpriseBtn2');
+      const msg1 = document.getElementById('surpriseMsg1');
+      const msg2 = document.getElementById('surpriseMsg2');
+
+      // toggle surprise 1
+      btn1.addEventListener('click', function(e) {
+        e.stopPropagation();
+        msg1.classList.toggle('show');
+        // if msg2 is open, close it (keeps it clean)
+        if (msg2.classList.contains('show')) msg2.classList.remove('show');
+        // add a tiny magical burst effect on click (just a visual pop)
+        btn1.style.transform = 'scale(0.95)';
+        setTimeout(() => btn1.style.transform = '', 150);
       });
 
-      document.querySelectorAll('.info-card, .tag, .quote-block').forEach(el => {
-        observer.observe(el);
+      // toggle surprise 2
+      btn2.addEventListener('click', function(e) {
+        e.stopPropagation();
+        msg2.classList.toggle('show');
+        if (msg1.classList.contains('show')) msg1.classList.remove('show');
+        btn2.style.transform = 'scale(0.95)';
+        setTimeout(() => btn2.style.transform = '', 150);
       });
+
+      // Close messages if clicking outside (optional)
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('.surprise-btn') && !e.target.closest('.surprise-message')) {
+          // do not auto close because we want them to stay open, but we can close if you want.
+          // Actually let's keep them open unless toggled — better for reading.
+        }
+      });
+
+      // additional tiny effect: hearts floating on the canvas are already there.
+      // also add a subtle 12:01 AM new year vibe.
+      console.log('✨ Happy New Year 2027, 12:01 AM ✨');
     })();
   </script>
-
 </body>
 </html>
